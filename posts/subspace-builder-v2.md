@@ -1,5 +1,5 @@
 ---
-title: "Subspace Builder v2.0.0: Eleven Themes, Share Cards, and a New Logo"
+title: "Subspace Builder v2.0.0: New Themes, Share Cards and a Logo"
 date: 2026-11-16
 time: "21:30"
 draft: true
@@ -9,7 +9,7 @@ tags:
   - design
   - web-development
 excerpt: |
-  A new look for Subspace Builder v2.0.0. Eleven themes with a reader picker and a Fun mode, share cards that build themselves, a new logo, sample content you can switch off, and a setup skill for coding agents.
+  A new look for Subspace Builder v2.0.0. New themes with a reader picker and a Fun mode, share cards that build themselves, a new logo, sample content you can switch off, and a setup skill for coding agents.
 ---
 
 <!--
@@ -44,11 +44,11 @@ DRAFT for v2.0.0. Publish checklist:
 
 [Subspace Builder](https://github.com/TheClooneyCollection/11ty-subspace-builder) is getting a new look in [v2.0.0](https://github.com/TheClooneyCollection/11ty-subspace-builder/releases/tag/v2.0.0): eleven theme options with a picker for readers, eight share-card styles, and a logo of its own. For anyone running their own copy, there is also a sample-content switch and a setup skill that walks a coding agent through starting a site and keeping it current.
 
-This showcase covers the changes since v1.41.0, the previous release tag. The finishing work includes centered timeline pages across the themes, tests for sites with and without the samples, and a move to hand-cut releases.
+This covers the changes since v1.41.0, the previous release tag.
 
 [[toc]]
 
-## Eleven themes
+## New themes
 
 I wrote about how these themes came to be in [The Blog Themes I Would Never Have Built](/posts/the-blog-themes-i-would-never-have-built/), so I won't retell that here. This is what you get when you start a site from the Builder.
 
@@ -89,7 +89,7 @@ Seven of them come in both light and dark, and follow the reader's system settin
 
 Every theme is a set of tokens (colours, fonts, radius) plus an optional stylesheet over the same pages. All theme detail CSS ships in one fingerprinted bundle, so switching does not wait for another stylesheet. Adding a token-only skin starts with an entry in `_data/themes.yaml`; a skin with custom layout details also gets a scoped stylesheet. [The theme system doc](https://github.com/TheClooneyCollection/11ty-subspace-builder/blob/main/docs/theme-system.md) has the details.
 
-### The picker
+### The theme picker
 
 The theme name in the header opens the picker. Tapping a card switches to it straight away. The sun, moon and half-circle buttons beside it pick light, dark or auto. "Use site default" clears a reader's own choice and hands the page back to the site's setting.
 
@@ -107,7 +107,7 @@ On a phone it becomes a single column you scroll through:
 
 In browsers with View Transitions support, switching crossfades the page, with a short blur at the midpoint. Readers who ask for reduced motion skip it.
 
-### Fun or Simple
+### What new visitors see
 
 A site picks how a first-time visitor's theme is chosen. **Fun**, the Builder default, rolls one theme for weekdays and one for weekends the first time someone visits, and keeps both in their browser. The day decides which one they see. Here is the same new visitor on a Tuesday and then on a Saturday:
 
@@ -138,7 +138,7 @@ theme:
 
 Either way, a theme the reader picks themselves wins. The crossfade has two settings too: `fadeDuration` (0.7s) and `fadeBlur` (8px, or `0px` for none).
 
-## Share cards that build themselves
+## Eight share-card styles
 
 A theme can follow the reader. A share card can't: it is rendered once at build time and shown to people who have never visited. So a site picks one card style, and posts, notes, timeline entries and configured static pages get 1200 by 630 PNG cards in it. The cache tracks card data, templates, fonts and renderer versions.
 
@@ -166,7 +166,7 @@ Within a style, the card changes with what it is for: a Chinese post gets Chines
 
 Pick one with `ogImage.style` in `_data/site.yaml`, or override it for a single page with `ogStyle` in its front matter. In a development build, a draft page shows every style side by side, which is where these images came from.
 
-## A logo
+## A new logo
 
 Subspace Builder never had a logo. Now it has a planet with a tilted, engraved ring: amber on a light background, and a lighter gold on a dark one. The favicon set includes a 16-pixel version of the mark.
 
@@ -209,13 +209,13 @@ The Builder now includes a `subspace-setup` skill, readable by both Claude Code 
 
 Each step ends with a check it has to pass before moving on, and every setting it touches points back to the configuration reference instead of guessing names.
 
-## Timeline pages and release housekeeping
+## Fixes, tests and releases
 
 The timeline feed, its heading and its surrounding content now stay centered across the themes. This includes the plainer skins as well as the sci-fi ones; Warm Paper also gets an explicit centering rule. The work is in [`0e21bd2`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/0e21bd2) and [`df13f2b`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/df13f2b).
 
 The tests now build their own sample-enabled fixture site, with fixed series and timeline data, instead of relying on a downstream site's posts. That keeps pagination, counts and snapshots stable when you replace the samples with your own writing. The final isolation change is [`6f16bc3`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/6f16bc3), following fixture-setting fixes in [`5d9bcc4`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/5d9bcc4). Vitest also stops loading the site's secret environment files in [`a759273`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/a759273).
 
-At that revision, local checks passed with `sampleContent` both `true` and `false`: 653 tests across 68 files, 41 browser tests, and a production build in each mode. The [CI test run](https://github.com/TheClooneyCollection/11ty-subspace-builder/actions/runs/46515934467) also passed. The tests use a sample-enabled fixture in both runs; these numbers do not mean every fixture scenario runs with its samples disabled.
+The suite and a production build passed with the site's `sampleContent` set to `true` and to `false` (653 tests in 68 files, plus 41 browser tests). The tests render their own fixture site, so they don't depend on your content. The [CI test run](https://github.com/TheClooneyCollection/11ty-subspace-builder/actions/runs/46515934467) also passed.
 
 <!-- Fact check: Builder main/origin/main 6f16bc3fdf7291d0fc158cfb7f20095f5877809c, 2026-11-30. 58 commits since v1.41.0; v2.0.0 is not tagged yet, so this is a source snapshot, not a final release commit count. Theme data: 10 visible definitions, 11 palette-inclusive options, 7 dual-scheme definitions. Test counts and both production builds confirmed by M2 after its push; CI run 46515934467. -->
 
