@@ -18,7 +18,6 @@ DRAFT for v2.0.0. Publish checklist:
 - Verify the v2.0.0 release link in the intro after publication; the release is waiting for this draft.
 - Set date/time to the actual publication time; the current date is the original draft date.
 - Add zh/posts/subspace-builder-v2.md, a published timeline entry, and a series entry together at publication.
-- Confirm the logo design-lab TODO below; do not invent selection history.
 - Recheck screenshots against the release, especially timeline alignment; retake any stale images.
 - Recheck the source revision and test results below against the final release tag.
 -->
@@ -182,7 +181,7 @@ Subspace Builder never had a logo. Now it has a planet with a tilted, engraved r
 
 It heads the new README, and the Builder's own pages now use it as their favicon.
 
-<!-- TODO: a few lines on how it was picked in the design lab (directions, finalists, the simplified drawing), plus a finalists screenshot if it adds something. -->
+The logo was my idea. The template is called Subspace Builder, I'm a sci-fi fan, and I think black holes look cool. So I collected a few reference images and handed them to Claude and Codex, and they each came back with drafts. Several rounds of iteration later, I picked the version you see here.
 
 ## Sample content you can switch off
 
