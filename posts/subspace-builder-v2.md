@@ -167,7 +167,9 @@ Pick one with `ogImage.style` in `_data/site.yaml`, or override it for a single 
 
 ## A new logo
 
-Subspace Builder never had a logo. Now it has a planet with a tilted, engraved ring: amber on a light background, and a lighter gold on a dark one. The favicon set includes a 16-pixel version of the mark.
+The logo was my idea. The template is called Subspace Builder, I'm a sci-fi fan, and I think black holes look cool. So I collected a few reference images and handed them to Claude and Codex, and they each came back with drafts. Several rounds of iteration later, I picked the version you see here.
+
+Subspace Builder never had a logo. Now it has a black hole with a tilted accretion disk: amber on a light background, and a lighter gold on a dark one. The favicon set includes a 16-pixel version of the mark.
 
 <div class="sb-grid">
 <figure class="sb-figure"><div class="sb-logo sb-logo-light"><img src="/assets/images/posts/subspace-builder-v2/logo-lockup-light.webp" alt="Subspace Builder logo for light backgrounds" loading="lazy" /></div><figcaption>On light</figcaption></figure>
@@ -180,8 +182,6 @@ Subspace Builder never had a logo. Now it has a planet with a tilted, engraved r
 </div>
 
 It heads the new README, and the Builder's own pages now use it as their favicon.
-
-The logo was my idea. The template is called Subspace Builder, I'm a sci-fi fan, and I think black holes look cool. So I collected a few reference images and handed them to Claude and Codex, and they each came back with drafts. Several rounds of iteration later, I picked the version you see here.
 
 ## Sample content you can switch off
 
@@ -212,11 +212,11 @@ Each step ends with a check it has to pass before moving on, and every setting i
 
 The timeline feed, its heading and its surrounding content now stay centered across the themes. This includes the plainer skins as well as the sci-fi ones; Warm Paper also gets an explicit centering rule. The work is in [`0e21bd2`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/0e21bd2) and [`df13f2b`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/df13f2b).
 
-The tests now build their own sample-enabled fixture site, with fixed series and timeline data, instead of relying on a downstream site's posts. That keeps pagination, counts and snapshots stable when you replace the samples with your own writing. The final isolation change is [`6f16bc3`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/6f16bc3), following fixture-setting fixes in [`5d9bcc4`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/5d9bcc4). Vitest also stops loading the site's secret environment files in [`a759273`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/a759273).
+The tests now build their own fixture site from test-owned content and configuration, instead of relying on a downstream site's posts or bundled samples. That keeps pagination, counts and snapshots stable even when you edit or remove every sample. The content and configuration isolation is in [`10f3653`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/10f3653), with snapshot setup finalized in [`ab5d310`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/ab5d310). Vitest also stops loading the site's secret environment files in [`a759273`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/a759273).
 
-The suite and a production build passed with the site's `sampleContent` set to `true` and to `false` (653 tests in 68 files, plus 41 browser tests). The tests render their own fixture site, so they don't depend on your content. The [CI test run](https://github.com/TheClooneyCollection/11ty-subspace-builder/actions/runs/46515934467) also passed.
+At Builder revision `ab5d310`, the suite and a production build passed with the site's `sampleContent` set to `true` and to `false` (653 tests in 68 files, plus 41 Chromium browser tests). The tests render their own fixture site, so they don't depend on your content. The [CI test run](https://github.com/TheClooneyCollection/11ty-subspace-builder/actions/runs/46521050717) also passed.
 
-<!-- Fact check: Builder main/origin/main 6f16bc3fdf7291d0fc158cfb7f20095f5877809c, 2026-11-30. 58 commits since v1.41.0; v2.0.0 is not tagged yet, so this is a source snapshot, not a final release commit count. Theme data: 10 visible definitions, 11 palette-inclusive options, 7 dual-scheme definitions. Test counts and both production builds confirmed by M2 after its push; CI run 46515934467. -->
+<!-- Fact check: Builder main/origin/main ab5d310c1e3bfa4a4287450b1cf0c10f62ad7be6, 2026-11-30. 62 commits since v1.41.0; v2.0.0 is not tagged yet, so this is a source snapshot, not a final release commit count. Theme data: 10 visible definitions, 11 palette-inclusive options, 7 dual-scheme definitions. M2 confirmed fresh Builder on/off runs at this revision: 68 files / 653 tests, production build, 41 Chromium tests; CI run 46521050717. Downstream blog runs have 657 tests because the blog adds four tests; do not attribute that count to Builder. -->
 
 Releases are now cut by hand. [`18c2e74`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/18c2e74) removes release-please and documents the manual release process. Agent instruction files are also excluded from the generated site in [`9296d0c`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/9296d0c).
 
