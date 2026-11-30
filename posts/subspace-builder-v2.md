@@ -1,8 +1,7 @@
 ---
 title: "Subspace Builder v2.0.0: New Themes, Share Cards and a Logo"
-date: 2026-11-16
-time: "21:30"
-draft: true
+date: 2026-11-30
+time: "22:28"
 tags:
   - eleventy
   - release
@@ -11,16 +10,6 @@ tags:
 excerpt: |
   A new look for Subspace Builder v2.0.0. New themes with a reader picker and a Fun mode, share cards that build themselves, a new logo, sample content you can switch off, and a setup skill for coding agents.
 ---
-
-<!--
-DRAFT for v2.0.0. Publish checklist:
-- Keep draft: true until the showcase is approved and v2.0.0 is tagged and published.
-- Verify the v2.0.0 release link in the intro after publication; the release is waiting for this draft.
-- Set date/time to the actual publication time; the current date is the original draft date.
-- Add zh/posts/subspace-builder-v2.md, a published timeline entry, and a series entry together at publication.
-- Recheck screenshots against the release, especially timeline alignment; retake any stale images.
-- Recheck the source revision and test results below against the final release tag.
--->
 
 <style>
 .sb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.6rem 0;}
@@ -41,9 +30,9 @@ DRAFT for v2.0.0. Publish checklist:
 @media(max-width:600px){.sb-grid,.sb-grid-3{grid-template-columns:1fr;}.sb-grid-4,.sb-pairs{grid-template-columns:repeat(2,minmax(0,1fr));}.sb-phones{grid-template-columns:repeat(2,minmax(0,1fr));}}
 </style>
 
-[Subspace Builder](https://github.com/TheClooneyCollection/11ty-subspace-builder) is getting a new look in [v2.0.0](https://github.com/TheClooneyCollection/11ty-subspace-builder/releases/tag/v2.0.0): eleven theme options with a picker for readers, eight share-card styles, and a logo of its own. For anyone running their own copy, there is also a sample-content switch and a setup skill that walks a coding agent through starting a site and keeping it current.
+[Subspace Builder](https://github.com/TheClooneyCollection/11ty-subspace-builder) has a new look in [v2.0.0](https://github.com/TheClooneyCollection/11ty-subspace-builder/releases/tag/v2.0.0): eleven theme options with a picker for readers, eight share-card styles, and a logo of its own. For anyone running their own copy, there is also a sample-content switch and a setup skill that walks a coding agent through starting a site and keeping it current.
 
-This covers the changes since v1.41.0, the previous release tag.
+This covers the 66 commits since v1.41.0, the previous release tag.
 
 [[toc]]
 
@@ -214,19 +203,19 @@ The timeline feed, its heading and its surrounding content now stay centered acr
 
 The tests now build their own fixture site from test-owned content and configuration, instead of relying on a downstream site's posts or bundled samples. That keeps pagination, counts and snapshots stable even when you edit or remove every sample. The content and configuration isolation is in [`10f3653`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/10f3653), with snapshot setup finalized in [`ab5d310`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/ab5d310). Vitest also stops loading the site's secret environment files in [`a759273`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/a759273).
 
-At Builder revision `ab5d310`, the suite and a production build passed with the site's `sampleContent` set to `true` and to `false` (653 tests in 68 files, plus 41 Chromium browser tests). The tests render their own fixture site, so they don't depend on your content. The [CI test run](https://github.com/TheClooneyCollection/11ty-subspace-builder/actions/runs/46521050717) also passed.
+For the released v2.0.0 tag (`dac45bf`), validation passed with 654 tests in 69 files, 42 Chromium browser tests, and a production build. The tests render their own fixture site, so they don't depend on your content. The [CI test run](https://github.com/TheClooneyCollection/11ty-subspace-builder/actions/runs/46525363116) also passed.
 
-<!-- Fact check: Builder main/origin/main ab5d310c1e3bfa4a4287450b1cf0c10f62ad7be6, 2026-11-30. 62 commits since v1.41.0; v2.0.0 is not tagged yet, so this is a source snapshot, not a final release commit count. Theme data: 10 visible definitions, 11 palette-inclusive options, 7 dual-scheme definitions. M2 confirmed fresh Builder on/off runs at this revision: 68 files / 653 tests, production build, 41 Chromium tests; CI run 46521050717. Downstream blog runs have 657 tests because the blog adds four tests; do not attribute that count to Builder. -->
+Light/dark image pairs now load their shared stylesheet on every page ([`44cef20`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/44cef20)), so the image follows the resolved theme scheme.
 
 Releases are now cut by hand. [`18c2e74`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/18c2e74) removes release-please and documents the manual release process. Agent instruction files are also excluded from the generated site in [`9296d0c`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/9296d0c).
 
 ## Upgrading an existing site
 
-If your site sits on top of the Builder's history, an update replays your commits onto the Builder. Once v2.0.0 is published, use its tag to target this release:
+If your site sits on top of the Builder's history, an update replays your commits onto the Builder. Use the v2.0.0 tag to target this release; `upstream` is the Builder remote:
 
 ```sh
 git fetch origin
-git fetch upstream
+git fetch upstream --tags
 old_main=$(git rev-parse origin/main)
 backup_tag=backup/main-$(date +%Y%m%d-%H%M%S)
 git tag "$backup_tag" && git push origin "$backup_tag"
