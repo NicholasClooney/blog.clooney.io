@@ -203,7 +203,7 @@ Builder 现在包含一个 `subspace-setup` skill，Claude Code 和 Codex 都能
 
 测试现在用自己专属的内容和配置搭建 fixture 站点，不再依赖下游站点的文章或随附的示例。即使你改掉或删掉所有示例，分页、数量和快照也能保持稳定。内容与配置的隔离在 [`10f3653`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/10f3653) 中完成，快照设置在 [`ab5d310`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/ab5d310) 中收尾。Vitest 也不再加载站点的敏感环境变量文件，见 [`a759273`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/a759273)。
 
-已发布的 v2.0.0 标签（`dac45bf`）通过了 69 个文件中的 654 项测试、42 项 Chromium 浏览器测试，以及生产构建。测试会渲染自己的 fixture 站点，因此不依赖你的内容。[CI 测试](https://github.com/TheClooneyCollection/11ty-subspace-builder/actions/runs/46525363116)也已通过。
+已发布的 v2.0.0 标签（`dac45bf`）通过了 68 个文件中的 653 项测试、42 项 Chromium 浏览器测试，以及生产构建。测试会渲染自己的 fixture 站点，因此不依赖你的内容。[CI 测试](https://github.com/TheClooneyCollection/11ty-subspace-builder/actions/runs/46525363116)也已通过。
 
 浅色与深色图片对现在会在每个页面加载共享样式表（[`44cef20`](https://github.com/TheClooneyCollection/11ty-subspace-builder/commit/44cef20)），图片因此会跟随实际生效的主题明暗模式切换。
 
