@@ -1,7 +1,7 @@
 ---
 title: "A Power Bank as a Desk Power Router"
 date: 2026-12-03
-time: "10:23"
+time: "10:30"
 tags:
   - macos
   - hardware
@@ -11,7 +11,6 @@ excerpt: |
   and everything else. It routes power to my Mac and acts as a small UPS.
   Here is how I read what it negotiates from macOS, the three power ceilings
   I hit, and what leaving it plugged in costs the battery.
-draft: true
 ---
 
 I have a [SHARGE HyperTower 170W](https://9to5toys.com/2026/04/20/sharge-hypertower-170w-25000mah-power-bank-debuts-launch-deal/) power bank that never leaves my desk. It sits between the wall charger and my MacBook Pro, and it ended up teaching me more about USB-C Power Delivery than I expected.
