@@ -94,6 +94,14 @@
     - /timeline/2026-11-11-thinking-edcontrolroom/
     - /posts/vision-pro-mvd-alvr-stutter-awdl-channel-hopping/
 
+- id: hardware-and-desk-setup
+  title: Hardware & Desk Setup
+  intro: >
+    The physical kit on my desk, and how I find out what it is actually
+    doing, from USB-C power negotiation to the batteries behind it.
+  entries:
+    - /posts/a-power-bank-as-a-desk-power-router/
+
 - id: subspace-builder
   title: Subspace Builder Series
   intro: >
