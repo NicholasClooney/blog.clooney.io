@@ -178,7 +178,7 @@ series:
     intro: 记录我玩的游戏和背后的配置，从把 Elite Dangerous 串流到头显，到让它一直顺畅运行的各种小修小补。
   hardware-and-desk-setup:
     title: 硬件与桌面配置
-    intro: 我桌上的实体设备，以及我怎么弄清楚它们实际在做什么，从 USB-C 供电协商到背后的电池。
+    intro: 我用的实体设备，从桌上到旅行包里，以及我怎么弄清楚它们实际在做什么，从 USB-C 供电协商到路由器信道。
   subspace-builder:
     title: Subspace Builder 系列
     intro: Subspace Builder 完整的已发布开发记录，从首次发布，到塑造这个网站的工具、工作流和功能更新。
