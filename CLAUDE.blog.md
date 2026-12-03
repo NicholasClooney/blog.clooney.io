@@ -58,3 +58,4 @@ The site is bilingual: English at the existing URLs, Simplified Chinese under `/
 
 - Set `box-sizing: border-box` on any padded element sized with `width: 100%`. The site's CSS doesn't set it globally, so padded boxes overflow their grid cells and overlap.
 - Links inside custom layouts (`<a>`) pick up the theme link colour. Style them deliberately rather than assuming `color: inherit` wins.
+- Prose is linkified, so a `word.tld` token such as `Accum.In` or `file.io` becomes a link. Wrap such tokens in backticks.
