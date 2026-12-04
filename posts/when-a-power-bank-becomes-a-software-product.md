@@ -13,7 +13,7 @@ In [my previous post](/posts/a-power-bank-as-a-desk-power-router/), I left a SHA
 
 I bought an EcoFlow RAPID Pro 20,000mAh / 230W for £47.50 on Amazon UK. A charge limit, an app, per-port readings and firmware updates sounded like exactly the upgrade I wanted. Then I found myself debugging a power bank.
 
-These are early observations from one unit, starting on 3 December 2026, with firmware 6.1.0.1 after the update described below. The numbers come from the device and its app, not an independent USB power meter. More testing is still to come.
+These are early observations from one unit, starting on 3 December 2026, with firmware 6.1.0.1 after the update described below. The original numbers come from the device and its app, not an independent USB power meter. A dated BLE follow-up below adds a short recording and a separate later charger-display observation. Reported state of charge (SOC) is an estimate, not a measurement of actual stored energy.
 
 [[toc]]
 
@@ -56,9 +56,9 @@ That feels like the sort of problem where crossing a threshold gets a state mach
 
 ## It worked, until it didn't
 
-After that recovery, I observed roughly 56W input and 52W output to the laptop, with the reported battery level staying at 80.01% during that observation period. That was the behaviour I had wanted: power my desk while keeping the bank around its limit.
+After that recovery, I observed roughly 56W input and 52W output to the laptop, with the reported battery level staying at 80.01% during that observation period. That looked like the behaviour I had wanted: power my desk while keeping the bank around its limit. The stable percentage alone could not establish that its stored energy was stable.
 
-It didn't stay that simple. With the charger still connected, I later saw the battery fall to 78–79% and charge back to 80%. At times the app reported no input at all while the battery supplied the output.
+It didn't stay that simple. With the charger still connected, I later saw the reported battery level fall to 78–79% and rise back to 80%. At times the app reported no input at all while output continued, which looked like the battery taking over.
 
 <figure class="rapid-evidence">
 <div class="rapid-pair">
@@ -99,10 +99,39 @@ Stable battery percentage also doesn't prove electrical battery bypass. It tells
 
 That caution applies to my earlier SHARGE post too. I called its pass-through a real bypass based on the energy counters and my interpretation of what they measured. I haven't independently verified its internal power path. Here, I'm comparing the behaviour I experience on the desk, not claiming to have established either device's circuit design.
 
+## 4 December 2026: a BLE follow-up
+
+I recorded just under five minutes with the same firmware, the charge limit still at 80%, external input on C2, and the built-in C1 cable supplying a MacBook Pro. The input repeatedly stopped and returned while output continued in every sampled group.
+
+I aligned SOC, power and battery state by the same BLE frame sequence: 290 complete groups across 292.465 seconds, without interpolating missing fields. The largest gap between complete groups was 1.237 seconds. These are decoded device reports, not calibrated external measurements; the recording format cannot rule out lower-level packet loss or parsing failures.
+
+All times below are UTC. Each interval ends at the first sample of the next state, or at the recording's final sample. Transitions are resolved to roughly one second; the first and last intervals are only partial cycles.
+
+| Interval (UTC) | Duration | Reported state | Input | Output | Reported SOC |
+| --- | ---: | --- | ---: | ---: | --- |
+| 17:03:45.395–17:04:35.643 | 50.248 s | 1 / Discharging | 0 W | 14.0–50.2 W | 79.999% |
+| 17:04:35.643–17:06:12.433 | 96.790 s | 2 / Charging | 1.0–94.5 W | 2.0–56.2 W | 80.019% |
+| 17:06:12.433–17:08:01.857 | 109.424 s | 1 / Discharging | 0 W | 12.0–44.2 W | 80.009% → 79.999% |
+| 17:08:01.857–17:08:37.860 | 36.003 s | 2 / Charging | 1.0–56.8 W | 12.1–46.2 W | 80.009–80.019% |
+
+“Charging” and “Discharging” are labels inferred from this unit's behaviour, not verified official state definitions. All 159 zero-input groups had state 1; all 131 positive-input groups had state 2. C1 stayed at 20.1–20.2 V with positive delivered output; its protocol power field used a negative sign for output. C2's voltage, current and power fields were absent during zero-input intervals. Missing fields are not an independent measurement of zero voltage. C3/C4 were absent, and the charge-limit field remained 80 throughout.
+
+The longer zero-input interval is the revealing one. Holding each sample's output power until the next sample, including the final interval before input returned, gives **0.861435 Wh over 109.424 seconds**, at a time-weighted mean of **28.341 W** (rounded). Against the [official nominal capacity of 72 Wh](https://us.ecoflow.com/products/ecoflow-rapid-pro-power-bank-20000mah-230w-100w-built-in-cable), that is approximately **1.196 percentage points** of nominal energy capacity. Yet reported SOC fell from **80.009% to 79.999%**, only **0.010 percentage points**.
+
+If the battery supplied all of that output, it would have spent roughly 1.2 percentage points of nominal energy capacity before conversion losses. Nominal capacity is not measured usable capacity, and SOC need not track energy percentage exactly. This is an approximate consistency check, not a calibrated capacity test. Trapezoidal integration gives 0.858746 Wh, so the choice between those two integration methods does not explain the discrepancy. Nor is output during zero-input intervals the session's net battery depletion: input between them can replenish energy.
+
+After analysing this recording, I watched a **later, separate episode** with the limit still at 80%. The charger's own screen also showed 0 W while my BLE display showed Discharging. That supports actual input cessation, subject to the charger's display resolution and accuracy. I did not capture a precise timestamp or a synchronized external meter trace, so it is not an external measurement of the 109-second interval above.
+
+If input really stops and there is no other external supply, continued output must draw energy from the battery. The BLE SOC change was much smaller than the energy implied by the recorded output; it did not plausibly track short-term consumption here and cannot establish that stored energy stayed at 80%.
+
+I still don't know why input stops, how SOC is calculated, or how the internal power path is arranged. Delayed or filtered SOC, behaviour near the upper limit, or an incomplete interpretation of the decoded field remain possible. This does not establish fabricated percentages, a firmware defect, or a physical battery bypass; I have not measured cell-side power. [EcoFlow's FAQ](https://www.ecoflow.com/us/support/faq?category=ecoflow-rapid-pro-power-bank-20-000mah-230w-100w-built-in-cable) supports pass-through charging with a charger rated at least 20 W and input exceeding output for full-load operation. I do not read that as a guarantee of continuous input or zero cell cycling at a configured limit.
+
+The next comparison is to raise the limit to 90% while SOC is still near 80%, keeping the same supply and load, and see whether input cycling persists. **I have not performed that comparison yet.** It would test the association with the upper limit, not settle SOC accuracy or prove a bypass path.
+
 ## The setting I still want
 
 I bought the EcoFlow because its software offered more control. So far, the SHARGE has felt more dependable in my desk setup. If it had a charge-protection setting, I would probably just keep using it.
 
-The EcoFlow can enforce the upper limit, and I have seen it power the laptop while staying around 80%. I have also seen the limit fail temporarily and input disappear while the battery takes over. I want to record several hours of operation, repeat the threshold test, and compare direct charging with the EcoFlow in the path under similar conditions. Independent input and output meters would help separate real power changes from app telemetry.
+The EcoFlow has stopped charging at the configured upper limit, and I have seen it power the laptop while reporting around 80%. I have also seen the reported level overshoot the limit and input disappear while output continues. The follow-up makes it harder to treat a steady percentage as evidence of steady stored energy. I want to record several hours of operation, repeat the threshold test, and compare direct charging with the EcoFlow in the path under similar conditions. Independent input and output meters would help separate real power changes from app telemetry.
 
 For £47.50, there is plenty here to explore. But I wanted something I could leave on the desk and trust. Once a power bank has settings and firmware updates, getting those behaviours right becomes as much a part of the product as its ports and battery.
