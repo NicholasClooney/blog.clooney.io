@@ -112,9 +112,26 @@ I also caught the bank saying Charging with **31.6 W in and 38.6 W out**. That l
 
 One welcome change: since the last blog update, I haven't seen the old zero-input/Discharging cycles again. I haven't logged the whole period, so I'm not calling it fixed. For now, the board gives me a better way to notice what happens next.
 
+## 5 December 2026: keeping the SHARGE, returning the EcoFlow
+
+I went back to the SHARGE HyperTower for another run, with the charger on C3 and the Mac on C2. The [full readings are in the SHARGE post](/posts/a-power-bank-as-a-desk-power-router/); its earlier tests used C1 for the Mac.
+
+| SHARGE observation | Result |
+| --- | --- |
+| Charge while supplying the Mac | 66% → 93% |
+| C3 input | 95+ W → 20–25 W |
+| C2 output | Observed 20–40 W |
+| Bank temperature | 19°C initially; highest recorded 31°C |
+| After disconnecting input | 93% → 78%; cumulative output +12 Wh |
+| My decision | Keep SHARGE; return EcoFlow |
+
+These were manual spot readings without timestamps or durations, not a controlled comparison with the EcoFlow. While connected, the SHARGE's cumulative counters increased by 38 Wh in and 1 Wh out; after disconnecting input, they increased by 0 Wh in and 12 Wh out. Those are counter changes, not per-stage efficiency measurements or proof of the internal circuit design.
+
+The SHARGE feels much better built for charging and power delivery. Pass-through felt dependable, and I was satisfied with its temperatures in this test. **I'm keeping it and will return the EcoFlow.** I still like the EcoFlow's BLE access, data monitoring and healthy charge limits, but those features haven't outweighed the charging experience on my desk.
+
 ## The setting I still want
 
-I bought the EcoFlow for more control. So far, the SHARGE has felt more dependable on my desk. If it had a charge-protection setting, I would probably keep using it.
+I bought the EcoFlow for more control. I still wish the SHARGE had a charge-protection setting, but I have decided to keep it anyway.
 
 The EcoFlow has stopped at its limit and powered my laptop while reporting around 80%. It has also overshot the limit and stopped taking input while output continued. A steady percentage is no longer enough to reassure me.
 
