@@ -86,6 +86,32 @@ For the longer zero-input interval, I multiplied each output-power reading by th
 
 </details>
 
+## 5 December 2026: I made myself a dashboard
+
+I wanted some data behind my hunches, so the little Python utility has grown into a [terminal and Web board](https://github.com/NicholasClooney/project-ecoflow). Also, this is fun. With AI helping me build it, “I wish I could see that” turns into something I can try surprisingly quickly.
+
+It runs on macOS, tested with my RAPID Pro P511. One BLE collector feeds both views: battery percentage, temperature, charge limit, total power and each port's voltage, current and power. Missing readings stay as dashes rather than becoming zero. There are Discharging counts and durations, optional detailed recording, and English/Chinese and theme choices in the Web view. It watches while it is running; it isn't an unattended 24-hour recorder. The Bluetooth groundwork comes from [rabits/ha-ef-ble](https://github.com/rabits/ha-ef-ble).
+
+These are two separate snapshots of the current interface, not records of the 4 December cycling or the observations below.
+
+![Web board showing 69.9% battery, 25°C, 94 W input and 36.1 W output, with individual USB-C port readings.](/assets/images/when-a-power-bank-becomes-a-software-product/ble-board-web.png)
+
+*The Web view: the battery and power flow at a glance.*
+
+![Terminal board showing 70.9% battery, 26°C, 94 W input and 18 W output, with monitoring counters and recording off.](/assets/images/when-a-power-bank-becomes-a-software-product/ble-board-terminal.png)
+
+*The terminal view, captured separately: the same board without leaving the terminal.*
+
+## 5 December 2026: two more things to watch
+
+Last night I unplugged **all the cables** with the bank showing **80%**. By morning it showed **63.4%**, a drop of **16.6 percentage points**. That is quite a change for something sitting unplugged. I don't yet know how much was standby drain and how much was the battery estimate catching up; I haven't measured an overnight energy loss.
+
+In another observation, the bank reported **48°C** while C1 supplied the Mac at only about **15 W at 5 V**. Bypassing the bank and connecting the charger directly, I saw about **53 W going into the Mac's battery**. Its battery temperature was 37°C; that was the Mac, not the bank. Heat is one possibility, but I haven't separated it from power negotiation or allocation yet.
+
+I also caught the bank saying Charging with **31.6 W in and 38.6 W out**. That label clearly isn't enough to tell me whether the cells are gaining energy.
+
+One welcome change: since the last blog update, I haven't seen the old zero-input/Discharging cycles again. I haven't logged the whole period, so I'm not calling it fixed. For now, the board gives me a better way to notice what happens next.
+
 ## The setting I still want
 
 I bought the EcoFlow for more control. So far, the SHARGE has felt more dependable on my desk. If it had a charge-protection setting, I would probably keep using it.
