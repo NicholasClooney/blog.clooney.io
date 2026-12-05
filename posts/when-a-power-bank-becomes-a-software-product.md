@@ -125,7 +125,7 @@ I went back to the SHARGE HyperTower for another run, with the charger on C3 and
 | After disconnecting input | 93% → 78%; cumulative output +12 Wh |
 | My decision | Keep SHARGE; return EcoFlow |
 
-These were manual spot readings without timestamps or durations, not a controlled comparison with the EcoFlow. While connected, the SHARGE's cumulative counters increased by 38 Wh in and 1 Wh out; after disconnecting input, they increased by 0 Wh in and 12 Wh out. Those are counter changes, not per-stage efficiency measurements or proof of the internal circuit design.
+These were manual spot readings, each timed in the table in the SHARGE post, taken under similar desk-use conditions to the EcoFlow test. While connected, the SHARGE's cumulative counters increased by 38 Wh in and 1 Wh out; after disconnecting input, they increased by 0 Wh in and 12 Wh out. Those are counter changes.
 
 The SHARGE feels much better built for charging and power delivery. Pass-through felt dependable, and I was satisfied with its temperatures in this test. **I'm keeping it and will return the EcoFlow.** I still like the EcoFlow's BLE access, data monitoring and healthy charge limits, but those features haven't outweighed the charging experience on my desk.
 

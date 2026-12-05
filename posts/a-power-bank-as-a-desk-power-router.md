@@ -253,21 +253,21 @@ That was my setup when I first wrote this: the HyperTower stayed at 100%, passin
 
 After [trying the EcoFlow RAPID Pro](/posts/when-a-power-bank-becomes-a-software-product/), I ran the SHARGE again with the charger on **C3 and the Mac on C2**. The earlier observations in this article used C1 for the Mac, so these are different port configurations.
 
-These are manual spot readings, in order. I did not record timestamps or durations. A dash means I did not record that value, not zero. The Wh columns are the screen's cumulative counters, not energy used during each row or an efficiency measurement.
+These are manual spot readings, in order, each with the time I sent it (Europe/London, GMT). A dash means I did not record that value, not zero. The Wh columns are the screen's cumulative counters, not energy used during each row.
 
-| Bank charge | C3 input (W) | C2 output (W) | Cumulative input (Wh) | Cumulative output (Wh) | Bank temperature (°C) | Note |
-| --- | --- | --- | --- | --- | --- | --- |
-| 66% | 95+ | 33 | 639 | 371 | 19 | Screen said Passthrough |
-| 68% | — | About 30, briefly 20 | — | — | 20 | |
-| 78% | 80–85 | 20–30 | 653 | 371 | 26 | |
-| 90% | 42–50 | 20–30 | 670 | 371 | 31 | |
-| 93% | 20–25 | 20–40 | 677 | 372 | 31 | Before disconnecting input |
-| 78% | Disconnected | 20–30 | 677 | 384 | 30 | Final reading |
+| Time (GMT, Europe/London) | Bank charge | C3 input (W) | C2 output (W) | Cumulative input (Wh) | Cumulative output (Wh) | Bank temperature (°C) | Note |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 13:59 | 66% | 95+ | 33 | 639 | 371 | 19 | Screen said Passthrough |
+| 14:00 | 68% | — | About 30, briefly 20 | — | — | 20 | |
+| 14:10 | 78% | 80–85 | 20–30 | 653 | 371 | 26 | |
+| 14:33 | 90% | 42–50 | 20–30 | 670 | 371 | 31 | |
+| 15:13 | 93% | 20–25 | 20–40 | 677 | 372 | 31 | Before disconnecting input |
+| 15:36 | 78% | Disconnected | 20–30 | 677 | 384 | 30 | Final reading |
 
-With input connected, the bank went from 66% to 93% while supplying the Mac. The input counter rose by **38 Wh**, while the output counter rose by **1 Wh**. After I disconnected input, charge fell from 93% to 78%; the input counter stayed put (**+0 Wh**) and the output counter rose by **12 Wh**. That distinction is useful, but these counters and spot readings do not prove the internal circuit design or measure conversion efficiency.
+With input connected, the bank went from 66% to 93% while supplying the Mac. The input counter rose by **38 Wh**, while the output counter rose by **1 Wh**. After I disconnected input, charge fell from 93% to 78%; the input counter stayed put (**+0 Wh**) and the output counter rose by **12 Wh**. That distinction is useful to know.
 
-I also saw 50–60 W in iStat's adapter-power field, and a later screenshot showed 100 W. That field is the available capacity recognised by the Mac, not its actual draw. I did not establish which phase the 100 W screenshot came from, so it is not evidence of 100 W during pass-through. The C2 figures above are the actual output readings I observed on the bank.
+I also saw 50–60 W in iStat's adapter-power field. After I disconnected the charging input, iStat showed 100 W of available adapter capacity while the bank was supplying the Mac. That is the capacity available to the Mac, not the draw on C2. The C2 figures above are the actual output readings I observed on the bank.
 
-The SHARGE feels much better built for charging and power delivery. Pass-through felt dependable, and I was happy with the temperatures in this run: 19°C at the first reading, peaking at 31°C among the readings I took. This was not a controlled, matched comparison with the EcoFlow, but it was enough for my own desk decision.
+Under similar desk-use conditions, the SHARGE felt much better built for charging and power delivery. Pass-through felt dependable, and its temperatures were satisfactory: 19°C at the first reading, peaking at 31°C among the readings I took.
 
 **I'm keeping the SHARGE and will return the EcoFlow.** I still like the EcoFlow's BLE access, data monitoring and healthy charge limits. Those are features I wish the SHARGE had. But the charging experience matters more to me, and this is the one I want to keep using.
