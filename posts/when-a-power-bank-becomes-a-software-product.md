@@ -133,6 +133,6 @@ The SHARGE feels much better built for charging and power delivery. Pass-through
 
 I bought the EcoFlow for more control. I still wish the SHARGE had a charge-protection setting, but I have decided to keep it anyway.
 
-The EcoFlow has stopped at its limit and powered my laptop while reporting around 80%. It has also overshot the limit and stopped taking input while output continued. A steady percentage is no longer enough to reassure me.
+I wanted to set an 80% limit and leave it on my desk. But the EcoFlow sometimes charged past that limit, or stopped taking power from the charger while still powering my laptop. That inconsistency cost me confidence in it.
 
 For £47.50, there is plenty to explore. But I wanted a power bank I could leave on the desk and trust. Once it has settings and firmware updates, getting those behaviours right is part of the product too.
