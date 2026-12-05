@@ -106,7 +106,7 @@ These are two separate snapshots of the current interface, not records of the 4 
 
 Last night I unplugged **all the cables** with the bank showing **80%**. By morning it showed **63.4%**, a drop of **16.6 percentage points**. That is quite a change for something sitting unplugged. I don't yet know how much was standby drain and how much was the battery estimate catching up; I haven't measured an overnight energy loss.
 
-In another observation, the bank reported **48°C** while C1 supplied the Mac at only about **15 W at 5 V**. Bypassing the bank and connecting the charger directly, I saw about **53 W going into the Mac's battery**. Its battery temperature was 37°C; that was the Mac, not the bank. Heat is one possibility, but I haven't separated it from power negotiation or allocation yet.
+In another observation, the bank reported **48°C** while C1 supplied the Mac at only about **15 W at 5 V**. Bypassing the bank and connecting the charger directly, I saw about **53 W going into the Mac's battery**. Heat is one possibility, but I haven't separated it from power negotiation or allocation yet.
 
 I also caught the bank saying Charging with **31.6 W in and 38.6 W out**. That label clearly isn't enough to tell me whether the cells are gaining energy.
 
