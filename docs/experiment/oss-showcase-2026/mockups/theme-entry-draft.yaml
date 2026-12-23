@@ -1,0 +1,43 @@
+# 草稿：把年度回顾这套配色做成博客主题系统里的一个条目。
+# 格式按 11ty Subspace Builder 的 docs/theme-system.md；没有在博客上试过。
+# id 和 label 是占位名，名字由 Nicholas 定。
+- id: lime
+  label: Lime
+  scheme: both
+  replaces: []
+  tokens:
+    light:
+      bg: '#F4F6EE'
+      ink: '#10130B'
+      muted: '#4A5142'
+      accent: '#3F6B00'
+      rule: '#CFD4C0'
+      surface: '#FFFFFF'
+      highlight: '#C6F432'   # “2026” 后面的荧光绿色块
+    dark:
+      bg: '#23262B'        # 石墨：中性深灰。Nicholas 2026-12-23 定的（墨绿底和深蓝底他都嫌太深）
+      ink: '#F2F4F6'
+      muted: '#C0C6CF'
+      accent: '#A9C379'    # 安静一些的绿，用在链接和小标签上。Nicholas 说原来的亮绿用得太多、太亮（2026-12-23 21:50）
+      highlight: '#C6F432' # 亮绿只留给最上面的 “2026”
+      rule: '#4C525C'
+      surface: '#2E3238'
+      # 没选的：暖炭 bg '#2A2723'，ink '#F6F3EC'，muted '#CEC7BA'，rule '#5A5449'，surface '#36322D'（他说也不错）
+      # 之前的墨绿底：bg '#0D1309'，ink '#F3F6EA'，muted '#B7C2A4'，rule '#33432A'，surface '#18220F'
+    font:
+      # 样稿用的是 Space Grotesk、Inter、JetBrains Mono 三款网络字体。
+      # 主题文档要求网络字体自托管（Latin 子集 WOFF2，附许可证）。下面先给系统字体的替代写法。
+      body: "'Avenir Next', 'Segoe UI', 'Noto Sans SC', 'PingFang SC', sans-serif"
+      display: "'Avenir Next', 'Segoe UI', 'Noto Sans SC', 'PingFang SC', sans-serif"
+      mono: "Menlo, Consolas, 'Noto Sans SC', 'PingFang SC', sans-serif"
+    radius: 0px
+
+# 只靠上面的变量出不来的效果，需要写在 assets/css/themes/lime.css 里：
+#   浅色模式下 “2026” 后面的荧光绿色块；深色模式下 “2026” 是荧光绿的字（用 highlight），
+#   四个大数字用正文颜色，和浅色版一样。Nicholas 2026-12-23 21:54 定了深色用亮绿的字，不用色块。
+#   Nicholas 明确说过深色版不要阴影、网格这类额外元素。
+#
+# 年度回顾“默认用这套配色，但可以切回读者自己选的主题”：
+#   文档里现成的只有全站默认主题（site.theme.defaultId）和网址参数 ?theme=…&mode=…（不保存）。
+#   所以单页默认主题需要在模板里加一小段：页面声明自己的默认主题，页面上放一个开关，
+#   读者点“用我的主题”后改回他保存的 theme、themeMode。这是我读文档后的判断，需要在代码里确认。

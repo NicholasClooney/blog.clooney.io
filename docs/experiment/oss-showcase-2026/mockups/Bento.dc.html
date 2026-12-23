@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Projects bento grid, Swiss style</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+body{margin:0}
+a{color:#111111}a:hover{color:#C8321A}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.bento>*{grid-column:1/-1 !important}}
+</style>
+</helmet>
+<div style="background: #FFFFFF; color: #111111; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5; min-height: 2640px; box-sizing: border-box; padding: 0 40px 96px">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 0; border-bottom: 2px solid #111111">
+<a href="https://blog.clooney.io/" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px; text-decoration: none">Nicholas Clooney</a>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; font-weight: 500">
+<a href="https://blog.clooney.io/" style="text-decoration: none">Blog</a>
+<a href="https://blog.clooney.io/projects/" style="color: #C8321A">Projects</a>
+<a href="https://blog.clooney.io/timeline/" style="text-decoration: none">Timeline</a>
+<a href="https://blog.clooney.io/about/" style="text-decoration: none">About</a>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 104px; line-height: 0.95; letter-spacing: -0.03em">Projects</h1>
+<p style="margin: 0; font-size: 20px; max-width: 700px">Open-source things I made in 2026. The big tiles are the ones I would show you first.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="min-height: 44px; padding: 0 18px; border: 2px solid #111111; background: #111111; color: #FFFFFF; font: 600 15px Inter, sans-serif">All</button>
+<button type="button" style="min-height: 44px; padding: 0 18px; border: 2px solid #111111; background: #FFFFFF; color: #111111; font: 600 15px Inter, sans-serif">AI agents</button>
+<button type="button" style="min-height: 44px; padding: 0 18px; border: 2px solid #111111; background: #FFFFFF; color: #111111; font: 600 15px Inter, sans-serif">Games</button>
+<button type="button" style="min-height: 44px; padding: 0 18px; border: 2px solid #111111; background: #FFFFFF; color: #111111; font: 600 15px Inter, sans-serif">Terminal</button>
+<button type="button" style="min-height: 44px; padding: 0 18px; border: 2px solid #111111; background: #FFFFFF; color: #111111; font: 600 15px Inter, sans-serif">Web</button>
+<button type="button" style="min-height: 44px; padding: 0 18px; border: 2px solid #111111; background: #FFFFFF; color: #111111; font: 600 15px Inter, sans-serif">Hardware</button>
+<button type="button" style="min-height: 44px; padding: 0 18px; border: 2px solid #111111; background: #FFFFFF; color: #111111; font: 600 15px Inter, sans-serif">Infra</button>
+</div>
+</div>
+
+<div class="bento">
+
+<div style="grid-column: span 8; border: 2px solid #111111; display: flex; flex-direction: column">
+<img src="/_blob/9b1759e394ece2b81ecef11818515582" alt="tmux-agents main chat and mission board" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-bottom: 2px solid #111111">
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #C8321A">AI AGENTS · OCT 2026 · 57 RELEASES</div>
+<div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 40px; line-height: 1">tmux-agents</div>
+<div style="font-size: 17px; max-width: 600px">Run teams of coding agents on missions, with every conversation within reach.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; font-weight: 600; font-size: 15px">
+<a href="ProjectDetail.dc.html" style="display: inline-flex; align-items: center; min-height: 44px">Case study</a>
+<a href="https://blog.clooney.io/posts/meet-tmux-agents/" style="display: inline-flex; align-items: center; min-height: 44px">6 posts</a>
+<a href="https://github.com/TheClooneyCollection/tmux-agents" style="display: inline-flex; align-items: center; min-height: 44px">GitHub</a>
+</div>
+</div>
+</div>
+
+<div style="grid-column: span 4; border: 2px solid #111111; display: flex; flex-direction: column">
+<img src="/_blob/5b852e2ffb79d8e3b3b78242f62e4482" alt="Project Stone Age at Marina village" style="width: 100%; aspect-ratio: 583 / 366; object-fit: cover; border-bottom: 2px solid #111111">
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #C8321A">GAMES · SEP 2026 · GODOT</div>
+<div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.05">Project Stone Age</div>
+<div>A classic MMORPG restored, on Mac, browser, phone and Vision Pro.</div>
+<a href="https://github.com/NicholasClooney/project-stone-age" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 15px">GitHub</a>
+</div>
+<img src="/_blob/83a51c001e0cae92c1d63f695b2a3664" alt="Project Stone Age in Apple Vision Pro" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-top: 2px solid #111111">
+</div>
+
+<div style="grid-column: span 5; border: 2px solid #111111; display: flex; flex-direction: column">
+<img src="/_blob/d0a25d05e102d95cda796ae2a2b1faab" alt="EDControlRoom routes page" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-bottom: 2px solid #111111">
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #C8321A">GAMES · MAY 2026 · PYTHON</div>
+<div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.05">EDControlRoom</div>
+<div>A control room for Elite Dangerous traders, on any device on your LAN.</div>
+<a href="https://github.com/TheClooneyCollection/EDControlRoom" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 15px">GitHub</a>
+</div>
+</div>
+
+<div style="grid-column: span 4; border: 2px solid #111111; background: #111111; color: #FFFFFF; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #FFB4A6">AI AGENTS · NOV 2026</div>
+<div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 120px; line-height: 0.9">19</div>
+<div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 30px; line-height: 1.05">skills</div>
+<div>Workflows for Claude Code and Codex, each one a correction I got tired of repeating.</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.8; color: #D6D6D6; flex-grow: 1">afk · catch-up · wrap-up · release · design-lab · docs-preview · tiny-slice · vet-app-install</div>
+<a href="https://github.com/TheClooneyCollection/skills" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 15px; color: #FFFFFF">GitHub</a>
+</div>
+
+<div style="grid-column: span 3; border: 2px solid #111111; background: #C8321A; color: #FFFFFF; padding: 24px; display: flex; flex-direction: column; gap: 10px; justify-content: space-between">
+<div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 120px; line-height: 0.9">41</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.1">posts written alongside the code</div>
+<a href="https://blog.clooney.io/" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 15px; color: #FFFFFF">Read the blog</a>
+</div>
+</div>
+
+<div style="grid-column: span 4; border: 2px solid #111111; display: flex; flex-direction: column">
+<img src="/_blob/544210557087687e71f8645b5f70fd25" alt="Subspace Builder retro theme" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 2px solid #111111">
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #C8321A">WEB · V2.0.0 NOV 2026</div>
+<div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.05">11ty Subspace Builder</div>
+<div>The blog starter behind this site. Eleven themes, share cards built for you.</div>
+</div>
+</div>
+
+<div style="grid-column: span 4; border: 2px solid #111111; padding: 24px; display: flex; flex-direction: column; gap: 10px; justify-content: space-between">
+<div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 112px; line-height: 0.9; letter-spacing: -0.03em">FM1</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #C8321A">HARDWARE · DEC 2026 · RUST</div>
+<div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.05">project-fm1</div>
+<div>Generative game music and custom firmware for a pocket FM synth.</div>
+</div>
+</div>
+
+<div style="grid-column: span 4; border: 2px solid #111111; display: flex; flex-direction: column">
+<img src="/_blob/c0c7662fbb149a54b797fd6d9c7f3b1c" alt="EcoFlow BLE Board in a terminal" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border-bottom: 2px solid #111111">
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #C8321A">HARDWARE · DEC 2026 · PYTHON</div>
+<div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.05">EcoFlow BLE Board</div>
+<div>A power bank's ports, live on your Mac. Two posts tell the story.</div>
+</div>
+</div>
+
+<div style="grid-column: span 3; border: 2px solid #111111; padding: 20px; display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C8321A">WEB · JUL</div><a href="https://itslam.clooney.io" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px">itslam-web</a><div style="font-size: 15px">A party card game in the browser.</div></div>
+<div style="grid-column: span 3; border: 2px solid #111111; padding: 20px; display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C8321A">TERMINAL · MAY</div><a href="https://github.com/NicholasClooney/ghostty-theme-picker" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px">ghostty-theme-picker</a><div style="font-size: 15px">Preview terminal themes live.</div></div>
+<div style="grid-column: span 3; border: 2px solid #111111; padding: 20px; display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C8321A">GAMES · APR</div><a href="https://github.com/NicholasClooney/ProjectSpire" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px">ProjectSpire</a><div style="font-size: 15px">Slay the Spire 2 mods and data.</div></div>
+<div style="grid-column: span 3; border: 2px solid #111111; padding: 20px; display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C8321A">IOS · MAR</div><a href="https://github.com/NicholasClooney/ProjectDawn" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px">ProjectDawn</a><div style="font-size: 15px">A drag-to-log habit timeline.</div></div>
+<div style="grid-column: span 3; border: 2px solid #111111; padding: 20px; display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C8321A">WEB · FEB</div><a href="https://etho.clooney.io/" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px">Project Etho</a><div style="font-size: 15px">A creator's appearances as a timeline.</div></div>
+<div style="grid-column: span 3; border: 2px solid #111111; padding: 20px; display: flex; flex-direction: column; gap: 6px; overflow-wrap: anywhere"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C8321A">INFRA · FEB</div><a href="https://github.com/TheClooneyCollection/private-ingress-engine-template" style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px">Private Ingress Engine</a><div style="font-size: 15px">Services reachable only on your tailnet.</div></div>
+<div style="grid-column: span 6; border: 2px solid #111111; padding: 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px"><div style="font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px">Dotfiles, small tools and 6 archived projects</div><a href="https://blog.clooney.io/projects/" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 15px">See everything</a></div>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2640}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

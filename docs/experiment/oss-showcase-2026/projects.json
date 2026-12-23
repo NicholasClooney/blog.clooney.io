@@ -1,0 +1,861 @@
+{
+  "generated": "2026-12-23",
+  "source": "只读公开页面：GitHub 公开仓库、README、CHANGELOG、blog.clooney.io",
+  "projects": [
+    {
+      "slug": "tmux-agents",
+      "name": "tmux-agents",
+      "tier": "旗舰",
+      "repo": "TheClooneyCollection/tmux-agents",
+      "created": "2026-10-01",
+      "pushed": "2026-12-23",
+      "stars": 2,
+      "lang": "Shell (Bash)",
+      "licence": "MIT",
+      "live": null,
+      "one": "在 tmux 里指挥一队 coding agent 干活：你只跟一个 main agent 说话，其余的对话随时能看、能接管。",
+      "what": "main agent 把目标拆成 mission，按角色派给 helper（Claude、Codex 等）；任务看板实时显示谁在干、谁在等你；每个 agent 都跑在真实的 tmux pane 里，可以预览、打开、纠正；状态存成普通文件，另有只读的手机网页看板。",
+      "tech": [
+        "Bash",
+        "tmux 3.2+",
+        "fzf",
+        "Claude Code",
+        "Codex",
+        "Agent Skills",
+        "Tailscale（手机看板，可选）"
+      ],
+      "hooks": [
+        "不到三个月发了 57 个版本：v1.0.0（10月1日）到 v2.11.0（12月21日）",
+        "v2.0.0（11月28日）从“子 agent 不消失”升级成“mission 团队 + 实时看板”",
+        "安装方式是让你的 agent 自己读 setup skill 来装",
+        "按角色选模型：贵的规划、便宜的盯 CI，省成本"
+      ],
+      "releases": "CHANGELOG：v1.0.0 2026-10-01 → v2.0.0 2026-11-28 → v2.11.0 2026-12-21，共 57 个带版本号的条目。",
+      "shots": [
+        "repo: docs/shots/main-driving-four-missions.png（主图：main 对话 + 看板 + shell，2000×1354，不是 LFS，可直接取）",
+        "repo: docs/mission-board.png",
+        "repo: docs/web-board-phone.png（手机看板）",
+        "repo: docs/brand/aurora-header-light.png / aurora-header-dark.png（品牌头图）",
+        "blog: /assets/images/projects/tmux-agents-list.png（v1 时期的 agent 列表，已过时）"
+      ],
+      "posts": [
+        {
+          "date": "2026-10-02",
+          "title": "Your Sub-Agents Shouldn't Disappear: Meet tmux-agents",
+          "url": "https://blog.clooney.io/posts/meet-tmux-agents/"
+        },
+        {
+          "date": "2026-10-02",
+          "title": "Messy Chat with Your Agents? You Just Need One More. Really.",
+          "url": "https://blog.clooney.io/posts/the-agent-that-only-talks-to-me/"
+        },
+        {
+          "date": "2026-10-02",
+          "title": "I Gave My Coding Agents a Shared Worktree Pool",
+          "url": "https://blog.clooney.io/posts/i-gave-my-coding-agents-a-shared-worktree-pool/"
+        },
+        {
+          "date": "2026-10-04",
+          "title": "How To Move Fast and NOT Break Things with AI",
+          "url": "https://blog.clooney.io/posts/move-fast-and-not-break-things-with-ai/"
+        },
+        {
+          "date": "2026-10-12",
+          "title": "Start the Chain: My Three-Agent Setup Is Now One Command",
+          "url": "https://blog.clooney.io/posts/start-the-chain/"
+        },
+        {
+          "date": "2026-11-12",
+          "title": "The Two Extremes of AI-Assisted Engineering: Fast and Furious, vs. Slow and Careful",
+          "url": "https://blog.clooney.io/posts/the-two-extremes-of-ai-assisted-engineering/"
+        }
+      ],
+      "timeline": "https://blog.clooney.io/timeline/tmux-agents/（页面显示 59 条）",
+      "on_page": "在，但文字还是 v1 的说法（子 agent 窗口、tmux-ask），没提 mission 团队和看板；配图也是 v1 的。",
+      "notes": "时间线 12月9日 v2.10.0 提到“a website”，我没找到它的公开地址，需要你确认要不要放。",
+      "repo_url": "https://github.com/TheClooneyCollection/tmux-agents"
+    },
+    {
+      "slug": "project-stone-age",
+      "name": "Project Stone Age",
+      "tier": "旗舰",
+      "repo": "NicholasClooney/project-stone-age",
+      "created": "2026-09-26",
+      "pushed": "2026-10-29",
+      "stars": 11,
+      "lang": "GDScript (Godot 4.6)",
+      "licence": "PolyForm Noncommercial 1.0.0（源码可见、非商用，不是 OSI 意义上的开源）",
+      "live": null,
+      "one": "用 Godot 4.6 复原经典网游《石器时代》：Mac、浏览器、Vision Pro、手机都能玩。",
+      "what": "以萨姆吉尔村和周边岛屿为中心，用原版地图、精灵、菜单、动画、音乐和音效，按已知的原服务器规则复原；一台 Mac 做后端，多台设备同时连。一条命令下载并导入原始游戏数据（数据本身不在仓库里）。",
+      "tech": [
+        "Godot 4.6",
+        "GDScript",
+        "Web 导出",
+        "visionOS",
+        "Python 导入工具（Pillow、soundfile）",
+        "C 加速 helper"
+      ],
+      "hooks": [
+        "今年新项目里 star 最多（11）",
+        "同一个游戏跑在 Mac、浏览器、Vision Pro、手机上",
+        "宠物大全、同种比较、自动抓极品、自动练级、地图导航等现代化辅助",
+        "README 中英双语，截图 11 张，素材最全"
+      ],
+      "releases": "主对话的线索说有 GitHub release，我今天没能核实（release 页被抓取服务限流），版本号待补。",
+      "shots": [
+        "repo: docs/screenshots/marina-village.png（主图）",
+        "repo: docs/screenshots/vision-pro.png",
+        "repo: docs/screenshots/phone.png",
+        "repo: docs/screenshots/pet-encyclopedia.png, pet-status.png, pet-comparison.png",
+        "repo: docs/screenshots/map-navigation.png, game-helper.png, auto-pet-hunt.png, leveling-teleport.png, auto-leveling.png",
+        "blog: /assets/images/projects/project-stone-age-marina-village.jpg"
+      ],
+      "posts": [],
+      "timeline": null,
+      "on_page": "在，有图，但没有任何博客文章可以引流。",
+      "notes": "内容缺口最大：最受欢迎的项目没有一篇文章。许可证是非商用，页面上写“open source”前请你确认措辞。FM1 项目的“石器时代风格音乐”可以和它互相引流。",
+      "repo_url": "https://github.com/NicholasClooney/project-stone-age"
+    },
+    {
+      "slug": "edcontrolroom",
+      "name": "EDControlRoom",
+      "tier": "旗舰",
+      "repo": "TheClooneyCollection/EDControlRoom",
+      "created": "2026-05-27",
+      "pushed": "2026-12-23",
+      "stars": 2,
+      "lang": "Python 3.12+",
+      "licence": "MIT",
+      "live": null,
+      "one": "给《Elite Dangerous》商人和运货玩家的控制室，局域网里任何设备都能打开。",
+      "what": "本地自建 EDDN 行情库（1 万多个市场约 40 MB），按每小时利润排往返航线，比较任意两个市场的最佳买卖，内置 Inara 搜索，多台机器汇总到一个 Hub，运货历史统计，语音播报（Piper 或系统语音），支持 Steam Deck；另有可选的辅助运货循环（README 里有服务条款风险提示）。",
+      "tech": [
+        "Python 3.12+",
+        "局域网 Web 前端",
+        "EDDN 实时数据",
+        "本地 EDDN 行情库",
+        "Piper TTS",
+        "macOS / Windows / Linux / Steam Deck"
+      ],
+      "hooks": [
+        "Markets、Routes、Inara 搜索、Two-way haul 四张截图现成",
+        "有 Discord 和 YouTube 直播演示",
+        "可以在 Vision Pro 里边玩边看（和 VR 文章互相引流）",
+        "12月23日还在更新，是今年持续最久的项目之一"
+      ],
+      "releases": "有带版本号的 release（README 有 release 徽章；release 页今天被限流没读到，待补）。",
+      "shots": [
+        "repo: docs/assets/screenshots/intro-markets.png",
+        "repo: docs/assets/screenshots/intro-routes.png",
+        "repo: docs/assets/screenshots/intro-inara-search.png",
+        "repo: docs/assets/screenshots/intro-two-way-haul.png",
+        "repo: docs/assets/screenshots/eddn-routes.png, markets-best-deal.png, quick-controls.png, two-way-haul.png",
+        "repo: docs/assets/haul-vr.png, docs/assets/spansh-routes.png",
+        "repo: assets/logos/hyperspace-trail-wordmark-light.png / -dark.png（logo）",
+        "blog: /assets/images/projects/EDControlRoom.png"
+      ],
+      "posts": [
+        {
+          "date": "2026-11-14",
+          "title": "Vision Pro MVD / ALVR Best Practices - No More Stuttering!",
+          "url": "https://blog.clooney.io/posts/vision-pro-mvd-alvr-stutter-awdl-channel-hopping/"
+        }
+      ],
+      "timeline": "时间线 2026-11-11 有一条 Thoughts：/timeline/2026-11-11-thinking-edcontrolroom/",
+      "on_page": "在，但文字写的是早期的“commander-assist / 计算机视觉自动化”，README 现在主打行情、航线和 Hub，两边对不上。",
+      "notes": "README 写明项目源自 SKai2 的 ED autopilot，展示时保留这句来源说明。",
+      "repo_url": "https://github.com/TheClooneyCollection/EDControlRoom"
+    },
+    {
+      "slug": "skills",
+      "name": "skills",
+      "tier": "旗舰",
+      "repo": "TheClooneyCollection/skills",
+      "created": "2026-11-14",
+      "pushed": "2026-12-22",
+      "stars": 0,
+      "lang": "Markdown + Python",
+      "licence": "MIT",
+      "live": null,
+      "one": "我反复交代给 agent 的工作流，写成 19 个 skill，Claude Code 和 Codex 都能用。",
+      "what": "每个 skill 是一个 SKILL.md 文件夹：afk（离开时继续干并记录决定）、catch-up、wrap-up、release、design-lab、docs-preview、engineering-standards、vet-app-install、agent-pool 等。",
+      "tech": [
+        "Agent Skills (SKILL.md)",
+        "Claude Code",
+        "Codex",
+        "Python 3",
+        "headless Chrome",
+        "GitHub CLI"
+      ],
+      "hooks": [
+        "README 的 Why 一节：每个 skill 都是“我第二次用同样的话纠正 agent”时写下来的，故事感很强",
+        "v1.0.0 在 11月14日，五天内到 v1.15.0",
+        "和 tmux-agents 配套（afk、agent-pool）",
+        "最新一条：12月22日 vet-app-install"
+      ],
+      "releases": "v1.0.0 2026-11-14；v1.15.0 2026-11-19；之后按 skill 发布（时间线到 2026-12-22）。",
+      "shots": [
+        "没有截图；博客现在用自动生成的 README 卡片代替。可以考虑用 skill 列表表格或 design-lab 的界面截图。"
+      ],
+      "posts": [
+        {
+          "date": "2026-05-07",
+          "title": "AgentOS: The Agent Environment That Gets Smarter As You Build",
+          "url": "https://blog.clooney.io/posts/building-ai-agent-workflows-that-accumulate-context/"
+        },
+        {
+          "date": "2026-11-12",
+          "title": "The Two Extremes of AI-Assisted Engineering: Fast and Furious, vs. Slow and Careful",
+          "url": "https://blog.clooney.io/posts/the-two-extremes-of-ai-assisted-engineering/"
+        }
+      ],
+      "timeline": "https://blog.clooney.io/timeline/skills/",
+      "on_page": "在，没有截图。",
+      "notes": "",
+      "repo_url": "https://github.com/TheClooneyCollection/skills"
+    },
+    {
+      "slug": "subspace-builder",
+      "name": "11ty Subspace Builder",
+      "tier": "旗舰",
+      "repo": "TheClooneyCollection/11ty-subspace-builder",
+      "created": "2025-05-20",
+      "pushed": "2026-12-01",
+      "stars": 5,
+      "lang": "JavaScript (Eleventy)",
+      "licence": "MIT-0",
+      "live": "https://subspace-builder.nicholas.clooney.io/",
+      "one": "一个 Eleventy 博客模板：11 套可切换主题、多语言、系列、时间线、自动生成分享卡片。你的博客就是用它搭的。",
+      "what": "2025 年建仓，但 2026-11-30 的 v2.0.0 是今年的大版本：十一套主题和主题选择器、每篇内容自动出 1200×630 分享卡、新 logo。",
+      "tech": [
+        "Eleventy",
+        "Nunjucks",
+        "Tachyons",
+        "eleventy-img",
+        "YAML 数据",
+        "Node.js"
+      ],
+      "hooks": [
+        "一个下午探索出 11 套主题的故事（有文章）",
+        "分享卡四种风格：Retro、Swiss、Glass、Classic",
+        "展示页本身就可以用它的主题系统来做，等于给模板打广告",
+        "有在线 demo"
+      ],
+      "releases": "CHANGELOG：2026-05-24 v1.36.x → 2026-10-04 v1.41.0 → 2026-11-30 v2.0.0。",
+      "shots": [
+        "repo: assets/images/theme-previews/*.webp（retro-futurist-light、swiss-light、glass-light、liquid-glass-dark-dark 等主题预览）",
+        "repo: docs/assets/readme/card-post-retro.webp, card-post-swiss.webp, card-post-glass-dark.webp, card-series-swiss.webp, card-timeline-retro-dark.webp, card-zh-retro.webp（分享卡样张）",
+        "repo: docs/assets/logo/lockup-light.svg / lockup-dark.svg",
+        "blog: /assets/images/projects/subspace-builder-v1.12.0.png（v1.12 的旧截图）"
+      ],
+      "posts": [
+        {
+          "date": "2026-11-30",
+          "title": "Subspace Builder v2.0.0: New Themes, Share Cards and a Logo",
+          "url": "https://blog.clooney.io/posts/subspace-builder-v2/"
+        },
+        {
+          "date": "2026-11-15",
+          "title": "The Blog Themes I Would Never Have Built, and the Freedom to Be Picky",
+          "url": "https://blog.clooney.io/posts/the-blog-themes-i-would-never-have-built/"
+        },
+        {
+          "date": "2026-04-16",
+          "title": "I Built My Own Thread in Subspace Builder",
+          "url": "https://blog.clooney.io/posts/threaded-timeline-entries/"
+        },
+        {
+          "date": "2026-04-15",
+          "title": "The Limits of AI and Where Humans Shine",
+          "url": "https://blog.clooney.io/posts/how-clever-is-ai/"
+        },
+        {
+          "date": "2026-04-12",
+          "title": "From Drafts to a Digital Garden in Subspace Builder",
+          "url": "https://blog.clooney.io/posts/v1.13-1.20-roundup/"
+        }
+      ],
+      "timeline": "https://blog.clooney.io/timeline/subspace/（22 条）",
+      "on_page": "在，排第一，但配图是 v1.12.0 的旧截图，文字没提 v2 的主题和分享卡。",
+      "notes": "",
+      "repo_url": "https://github.com/TheClooneyCollection/11ty-subspace-builder"
+    },
+    {
+      "slug": "project-fm1",
+      "name": "project-fm1",
+      "tier": "旗舰（新）",
+      "repo": "NicholasClooney/project-fm1",
+      "created": "2026-12-18",
+      "pushed": "2026-12-23",
+      "stars": 0,
+      "lang": "Rust + Python",
+      "licence": "MIT",
+      "live": null,
+      "one": "给 M-VAVE FM1 口袋 FM 合成器做的音乐和固件实验：蓝牙 MIDI 生成音乐，加自定义固件。",
+      "what": "三块：石器时代风格的生成式游戏音乐（语法驱动的作曲器、环境音引擎、离线 DX7 风格渲染器）；共享库 fm1-core（BLE MIDI 驱动和离线 DX7 模拟器）；Tidepool 环境循环乐器固件，加了蓝牙音频输出和自动保存。",
+      "tech": [
+        "Rust",
+        "Python + uv",
+        "BLE MIDI",
+        "FM 合成 / DX7 模拟",
+        "嵌入式固件",
+        "Emscripten（浏览器模拟器）"
+      ],
+      "hooks": [
+        "硬件 + 音乐 + 逆向，题材和其他项目都不一样",
+        "和 Project Stone Age 是同一个世界观，可以互相引流",
+        "README 有一节“Honest status”，如实写哪些验证过、哪些没有"
+      ],
+      "releases": "没有版本号 release；CHANGELOG 按功能记了约 130 条。",
+      "shots": [
+        "README 没有截图。可用素材：FM1 实物照片、终端里的 monitor 界面、生成音乐的音频片段（需要你提供或录制）。"
+      ],
+      "posts": [],
+      "timeline": null,
+      "on_page": "不在。",
+      "notes": "你今天说它是公开的；仓库确实公开。还没有博客文章。",
+      "repo_url": "https://github.com/NicholasClooney/project-fm1"
+    },
+    {
+      "slug": "project-ecoflow",
+      "name": "EcoFlow BLE Board (project-ecoflow)",
+      "tier": "扎实",
+      "repo": "NicholasClooney/project-ecoflow",
+      "created": "2026-12-04",
+      "pushed": "2026-12-05",
+      "stars": 0,
+      "lang": "Python 3.13+",
+      "licence": "仓库里没检测到许可证",
+      "live": null,
+      "one": "在 Mac 上实时看 EcoFlow RAPID Pro 充电宝：电量、温度、每个 USB-C 口的功率。",
+      "what": "终端看板和网页看板共用一个 BLE 连接；可以本地录制遥测数据，用来排查输入中断和输出电压变化；带 GATT 检查和协议取证文档。",
+      "tech": [
+        "Python 3.13+",
+        "uv",
+        "Bluetooth LE / GATT",
+        "macOS Keychain",
+        "终端 TUI + Web 看板"
+      ],
+      "hooks": [
+        "两篇配套文章已经写好，引流最顺",
+        "两张真机截图（网页版和终端版）",
+        "“充电宝变成软件产品”的角度很抓人"
+      ],
+      "releases": "无。",
+      "shots": [
+        "repo: docs/images/web-board.png（1712×1596，可直接取）",
+        "repo: docs/images/terminal-board.png（1190×578，可直接取）"
+      ],
+      "posts": [
+        {
+          "date": "2026-12-04",
+          "title": "When a Power Bank Becomes a Software Product",
+          "url": "https://blog.clooney.io/posts/when-a-power-bank-becomes-a-software-product/"
+        },
+        {
+          "date": "2026-12-03",
+          "title": "A Power Bank as a Desk Power Router",
+          "url": "https://blog.clooney.io/posts/a-power-bank-as-a-desk-power-router/"
+        }
+      ],
+      "timeline": null,
+      "on_page": "不在。",
+      "notes": "没有 LICENSE 文件的话严格说不算开源，建议补一个。",
+      "repo_url": "https://github.com/NicholasClooney/project-ecoflow"
+    },
+    {
+      "slug": "ghostty-theme-picker",
+      "name": "ghostty-theme-picker",
+      "tier": "扎实",
+      "repo": "NicholasClooney/ghostty-theme-picker",
+      "created": "2026-05-24",
+      "pushed": "2026-05-28",
+      "stars": 0,
+      "lang": "Python (TUI)",
+      "licence": "仓库里没检测到许可证",
+      "live": null,
+      "one": "双栏终端界面挑 Ghostty 主题：左边深色、右边浅色，移动光标就实时预览。",
+      "what": "键盘操作，收藏、增删、跳转历史；内部用 functional core / imperative shell 分层，TUI 也能测。",
+      "tech": [
+        "Python 3.12",
+        "TUI",
+        "uv",
+        "mise",
+        "Ghostty"
+      ],
+      "hooks": [
+        "有 YouTube 演示视频",
+        "四天从 v0.1.0 到 v0.4.0",
+        "“可测试的 TUI”这个工程点值得单独讲"
+      ],
+      "releases": "v0.2.0、v0.3.0（2026-05-24），v0.4.0（2026-05-28）。",
+      "shots": [
+        "README: 两张 GitHub user-attachments 截图（Dark Themes、Light Themes）",
+        "blog: /assets/images/projects/ghostty-theme-picker-cover.jpg",
+        "视频：README 里的 YouTube 演示"
+      ],
+      "posts": [
+        {
+          "date": "2026-05-22",
+          "title": "My AI-Assisted Terminal Setup: Subspace Emacs and a Tmux Layout Shortcut",
+          "url": "https://blog.clooney.io/posts/my-ai-assisted-terminal-setup-subspace-emacs-and-tmux-layout/"
+        }
+      ],
+      "timeline": "https://blog.clooney.io/timeline/ghostty-theme-picker/",
+      "on_page": "在。",
+      "notes": "",
+      "repo_url": "https://github.com/NicholasClooney/ghostty-theme-picker"
+    },
+    {
+      "slug": "itslam-web",
+      "name": "itslam-web",
+      "tier": "扎实",
+      "repo": "TheClooneyCollection/itslam-web",
+      "created": "2026-07-15",
+      "pushed": "2026-07-18",
+      "stars": 0,
+      "lang": "TypeScript",
+      "licence": "MIT",
+      "live": "https://itslam.clooney.io",
+      "one": "卡牌游戏《Is That Sheep Looking At Me?》的非官方网页版，和朋友在浏览器里玩完整一局。",
+      "what": "静态单页应用，部署在 Cloudflare Pages；主机保存共享状态，手牌互相不可见；下一步是用 WebRTC 做点对点联机。",
+      "tech": [
+        "TypeScript",
+        "WebSocket",
+        "Cloudflare Pages",
+        "WebRTC（计划中）"
+      ],
+      "hooks": [
+        "能直接点开玩",
+        "README 明确写了非官方、鼓励买实体版，态度得体"
+      ],
+      "releases": "README 写 v1，仍在开发。",
+      "shots": [
+        "repo: assets/itslam-web-screenshot.png",
+        "blog: /assets/images/projects/itslam-web-hero.jpg"
+      ],
+      "posts": [],
+      "timeline": null,
+      "on_page": "在。",
+      "notes": "粉丝作品，展示时保留“非官方”说明。",
+      "repo_url": "https://github.com/TheClooneyCollection/itslam-web"
+    },
+    {
+      "slug": "project-etho",
+      "name": "Project Etho",
+      "tier": "扎实",
+      "repo": "TheClooneyCollection/project-etho",
+      "created": "2026-02-09",
+      "pushed": "2026-12-12",
+      "stars": 2,
+      "lang": "Python + Eleventy",
+      "licence": "MIT",
+      "live": "https://etho.clooney.io/",
+      "one": "把 Etho 在各处出镜的视频整理成一条好看的静态时间线。",
+      "what": "Python 管线从公开的 Google Sheet 导出数据并补全 YouTube / Twitch 标题和缩略图，Eleventy 按月生成静态页面。",
+      "tech": [
+        "Python",
+        "Eleventy",
+        "Nunjucks",
+        "Google Sheets 导出",
+        "静态站点"
+      ],
+      "hooks": [
+        "有在线站点",
+        "数据管线 + 静态站的完整小闭环",
+        "从 2 月更新到 12 月，一直在用"
+      ],
+      "releases": "无版本号。",
+      "shots": [
+        "README: 一张 GitHub user-attachments 截图",
+        "blog: /assets/images/projects/project-etho.png"
+      ],
+      "posts": [],
+      "timeline": null,
+      "on_page": "在。",
+      "notes": "",
+      "repo_url": "https://github.com/TheClooneyCollection/project-etho"
+    },
+    {
+      "slug": "projectspire",
+      "name": "ProjectSpire",
+      "tier": "扎实",
+      "repo": "NicholasClooney/ProjectSpire",
+      "created": "2026-04-15",
+      "pushed": "2026-05-15",
+      "stars": 0,
+      "lang": "Python / C# / Swift",
+      "licence": "仓库里没检测到许可证",
+      "live": null,
+      "one": "把《Slay the Spire 2》的内部结构变成可用的工具：mod、解析器、生成的数据和文档。",
+      "what": "Godot/C# mod（SpireAPI、SpireRestAPI）、Python 解析和审计脚本、Swift 应用，以及大量记录人和 agent 协作过程的文档（Captain Logs、Devlogs）。",
+      "tech": [
+        "C#",
+        "Godot",
+        "Python",
+        "Swift",
+        "JSON 数据",
+        "逆向 / 反编译"
+      ],
+      "hooks": [
+        "AgentOS 那篇文章就是从这个项目长出来的",
+        "时间线有 24 条，过程记录最完整"
+      ],
+      "releases": "无版本号。",
+      "shots": [
+        "blog: /assets/images/projects/project-spire-ball-lightning.webp（插画，不是截图）"
+      ],
+      "posts": [
+        {
+          "date": "2026-05-07",
+          "title": "AgentOS: The Agent Environment That Gets Smarter As You Build",
+          "url": "https://blog.clooney.io/posts/building-ai-agent-workflows-that-accumulate-context/"
+        }
+      ],
+      "timeline": "https://blog.clooney.io/timeline/project-spire/（24 条）",
+      "on_page": "在。",
+      "notes": "",
+      "repo_url": "https://github.com/NicholasClooney/ProjectSpire"
+    },
+    {
+      "slug": "projectdawn",
+      "name": "ProjectDawn",
+      "tier": "扎实",
+      "repo": "NicholasClooney/ProjectDawn",
+      "created": "2026-03-17",
+      "pushed": "2026-03-21",
+      "stars": 0,
+      "lang": "Swift / SwiftUI",
+      "licence": "仓库里没检测到许可证",
+      "live": null,
+      "one": "iPhone 和 Mac 上的每日习惯记录：把习惯拖到竖直时间线上，记下它什么时候发生。",
+      "what": "没有排程、没有提醒，只是一天的可视化日志；iPhone 全屏应用，Mac 是菜单栏弹窗。",
+      "tech": [
+        "Swift",
+        "SwiftUI",
+        "Tuist",
+        "iOS",
+        "macOS 菜单栏"
+      ],
+      "hooks": [
+        "唯一的 iOS 项目，对应你的本行",
+        "有一篇很长的 AI 协作开发日志"
+      ],
+      "releases": "无。",
+      "shots": [
+        "repo: Assets/overview.png",
+        "repo: Assets/expanded-sheet.png"
+      ],
+      "posts": [
+        {
+          "date": "2026-03-19",
+          "title": "Building ProjectDawn with Claude and Codex: An AI-Assisted iOS Devlog Deep Dive",
+          "url": "https://blog.clooney.io/posts/building-projectdawn-with-claude-and-codex/"
+        }
+      ],
+      "timeline": null,
+      "on_page": "不在。",
+      "notes": "",
+      "repo_url": "https://github.com/NicholasClooney/ProjectDawn"
+    },
+    {
+      "slug": "private-ingress-engine",
+      "name": "Private Ingress Engine Template",
+      "tier": "扎实",
+      "repo": "TheClooneyCollection/private-ingress-engine-template",
+      "created": "2026-02-13",
+      "pushed": "2026-05-28",
+      "stars": 0,
+      "lang": "Docker / Caddy 配置",
+      "licence": "仓库里没检测到许可证",
+      "live": null,
+      "one": "完全私有的自托管入口：在 tailnet 上用自己的域名和子域名暴露服务，公网看不见。",
+      "what": "Tailscale 容器加入 tailnet，Caddy 共享它的网络并用 DNS-01 签证书做反向代理，只放行来自 tailnet 或本机的请求。",
+      "tech": [
+        "Docker",
+        "Tailscale",
+        "Caddy",
+        "ACME DNS-01",
+        "DNS 重写（NextDNS 等）",
+        "1Password"
+      ],
+      "hooks": [
+        "“到处能访问、公网上隐形”这句话本身就是卖点",
+        "有架构图"
+      ],
+      "releases": "无。",
+      "shots": [
+        "repo: docs/private-ingress-architecture.svg",
+        "blog: /assets/images/projects/private-ingress-engine-diagram.png"
+      ],
+      "posts": [
+        {
+          "date": "2026-02-08",
+          "title": "A Private Ingress Engine That’s Everywhere-Accessible but Publicly Invisible",
+          "url": "https://blog.clooney.io/posts/a-everywhere-accessible-but-publicly-invisible-ingress-engine/"
+        }
+      ],
+      "timeline": null,
+      "on_page": "在；标签写的是 Nginx，README 写的是 Caddy，两边不一致。",
+      "notes": "",
+      "repo_url": "https://github.com/TheClooneyCollection/private-ingress-engine-template"
+    },
+    {
+      "slug": "little-snitch-review-kit",
+      "name": "little-snitch-review-kit",
+      "tier": "小工具",
+      "repo": "NicholasClooney/little-snitch-review-kit",
+      "created": "2026-05-26",
+      "pushed": "2026-05-26",
+      "stars": 0,
+      "lang": "Python",
+      "licence": "仓库里没检测到许可证",
+      "live": null,
+      "one": "把 Little Snitch 导出的几万行连接记录，整理成 AI 助手能一起审的报告。",
+      "what": "按进程分组、归并到父域名，把没有明确规则覆盖的流量单独拎出来。",
+      "tech": [
+        "Python",
+        "CSV 分析",
+        "macOS 网络安全"
+      ],
+      "hooks": [
+        "README 有清楚的 before / after 对比"
+      ],
+      "releases": "无。",
+      "shots": [
+        "没有截图。"
+      ],
+      "posts": [],
+      "timeline": null,
+      "on_page": "不在。",
+      "notes": "",
+      "repo_url": "https://github.com/NicholasClooney/little-snitch-review-kit"
+    },
+    {
+      "slug": "cloudflare-email-to-webhook-worker",
+      "name": "cloudflare-email-to-webhook-worker",
+      "tier": "小工具",
+      "repo": "NicholasClooney/cloudflare-email-to-webhook-worker",
+      "created": "2026-04-16",
+      "pushed": "2026-04-16",
+      "stars": 0,
+      "lang": "TypeScript",
+      "licence": "MIT",
+      "live": null,
+      "one": "把 Cloudflare Email Worker 从网页编辑器搬进 Git 的脚手架（README 写明还没做完）。",
+      "what": "Wrangler 配置、Vitest 测试骨架；配套文章讲的是用邮件路由做构建通知。",
+      "tech": [
+        "TypeScript",
+        "Cloudflare Workers",
+        "Wrangler",
+        "Vitest"
+      ],
+      "hooks": [
+        "有配套文章"
+      ],
+      "releases": "无。",
+      "shots": [
+        "没有截图。"
+      ],
+      "posts": [
+        {
+          "date": "2026-04-12",
+          "title": "Cloudflare Build Notifications via Email Routing and Email Worker",
+          "url": "https://blog.clooney.io/posts/cloudflare-build-notifications-email-worker/"
+        }
+      ],
+      "timeline": null,
+      "on_page": "不在。",
+      "notes": "README 自己说是 work in progress，建议放“小实验”一栏或不放。",
+      "repo_url": "https://github.com/NicholasClooney/cloudflare-email-to-webhook-worker"
+    },
+    {
+      "slug": "swiftybites",
+      "name": "SwiftyBites",
+      "tier": "小工具",
+      "repo": "NicholasClooney/SwiftyBites",
+      "created": "2026-04-24",
+      "pushed": "2026-04-30",
+      "stars": 0,
+      "lang": "Swift",
+      "licence": "MIT",
+      "live": null,
+      "one": "给 Swift 系列文章配的代码片段合集。",
+      "what": "README 只有一句话。",
+      "tech": [
+        "Swift",
+        "SwiftUI"
+      ],
+      "hooks": [
+        "可以挂在 Swift 系列文章下面"
+      ],
+      "releases": "无。",
+      "shots": [
+        "没有截图。"
+      ],
+      "posts": [
+        {
+          "date": "2026-04-22",
+          "title": "SwiftUI in the Wild: Memory, Concurrency, and the Gaps in the Docs",
+          "url": "https://blog.clooney.io/posts/swiftui-in-the-wild-memory-concurrency-and-the-gaps-in-the-docs/"
+        },
+        {
+          "date": "2026-04-25",
+          "title": "Three ways to pass an @Observable object in SwiftUI",
+          "url": "https://blog.clooney.io/posts/three-ways-to-pass-an-observable-object-in-swiftui/"
+        },
+        {
+          "date": "2026-04-29",
+          "title": "The Confident Lie: What AI Got Wrong About @ViewBuilder",
+          "url": "https://blog.clooney.io/posts/the-confident-lie-what-ai-got-wrong-about-viewbuilder/"
+        }
+      ],
+      "timeline": null,
+      "on_page": "不在。",
+      "notes": "和这些文章的对应关系是我按时间和主题推断的，请你确认。",
+      "repo_url": "https://github.com/NicholasClooney/SwiftyBites"
+    },
+    {
+      "slug": "dotfiles",
+      "name": "dotfiles",
+      "tier": "长期维护",
+      "repo": "TheClooneyCollection/dotfiles",
+      "created": "2015-01-21",
+      "pushed": "2026-12-21",
+      "stars": 18,
+      "lang": "Emacs Lisp / Shell / Python",
+      "licence": "仓库里没检测到许可证",
+      "live": null,
+      "one": "我的 macOS 开发环境：fish、tmux、Ghostty、Git 和手写的 Emacs 配置。",
+      "what": "2015 年开始的仓库，今年仍在更新；tmux-agents 就是从这里带着完整历史拆出去的。",
+      "tech": [
+        "Emacs",
+        "tmux",
+        "Ghostty",
+        "fish",
+        "Karabiner",
+        "Neovim"
+      ],
+      "hooks": [
+        "star 最多的仓库（18）",
+        "tmux-agents 的出身"
+      ],
+      "releases": "按时间做 release 快照。",
+      "shots": [
+        "blog: /assets/images/projects/dotfiles-variant-2.png（插画）"
+      ],
+      "posts": [
+        {
+          "date": "2026-05-22",
+          "title": "Building a Lightweight Emacs Config After Spacemacs",
+          "url": "https://blog.clooney.io/posts/lightweight-emacs-from-spacemacs/"
+        },
+        {
+          "date": "2026-05-22",
+          "title": "My AI-Assisted Terminal Setup: Subspace Emacs and a Tmux Layout Shortcut",
+          "url": "https://blog.clooney.io/posts/my-ai-assisted-terminal-setup-subspace-emacs-and-tmux-layout/"
+        },
+        {
+          "date": "2026-10-14",
+          "title": "Codex Brain, Claude Harness: Running GPT-6-Astra in Claude Code",
+          "url": "https://blog.clooney.io/posts/codex-in-claude-code/"
+        }
+      ],
+      "timeline": "https://blog.clooney.io/timeline/dotfiles/",
+      "on_page": "在。",
+      "notes": "不是今年新建的。",
+      "repo_url": "https://github.com/TheClooneyCollection/dotfiles"
+    },
+    {
+      "slug": "blog",
+      "name": "Personal Digital Garden (blog.clooney.io)",
+      "tier": "长期维护",
+      "repo": "NicholasClooney/blog.clooney.io",
+      "created": "2025-05-20",
+      "pushed": "2026-12-22",
+      "stars": 0,
+      "lang": "JavaScript (Eleventy)",
+      "licence": "仓库里没检测到许可证",
+      "live": "https://blog.clooney.io/",
+      "one": "你的博客本身：今年发了 41 篇文章，外加一条按天更新的时间线。",
+      "what": "用 Subspace Builder 搭的数字花园，中英双语。",
+      "tech": [
+        "Eleventy",
+        "Subspace Builder"
+      ],
+      "hooks": [
+        "2026 年文章数：41（首页分页统计，1月到12月）"
+      ],
+      "releases": "无。",
+      "shots": [
+        "blog: /assets/images/projects/digital-garden.png"
+      ],
+      "posts": [
+        {
+          "date": "2026-04-13",
+          "title": "A Small Digital Garden That Feels Like Home",
+          "url": "https://blog.clooney.io/posts/a-small-digital-garden-that-feels-like-home/"
+        }
+      ],
+      "timeline": null,
+      "on_page": "在，排第二。",
+      "notes": "不是今年新建的。",
+      "repo_url": "https://github.com/NicholasClooney/blog.clooney.io"
+    }
+  ],
+  "older_active_2026": [
+    {
+      "repo": "TheClooneyCollection/project-resume",
+      "note": "2025-10 建仓，2026-03 仍有提交；在线 resume.nicholas.clooney.io；配套文章 2026-02-06 Running Eleventy + Puppeteer in Docker on macOS (Colima)。"
+    },
+    {
+      "repo": "TheClooneyCollection/ansible-macOS-playbook",
+      "note": "2022 建仓，2026-05 仍有提交。"
+    },
+    {
+      "repo": "TheClooneyCollection/ansible-project-lighthouse",
+      "note": "2025-09 建仓，2026-11 仍有提交；博客 Projects 页上的链接写的是 NicholasClooney/ 下的旧地址。"
+    },
+    {
+      "repo": "NicholasClooney/Shapez2-Blueprints",
+      "note": "2025-01 建仓，2026-01 最后提交。"
+    }
+  ],
+  "not_2026": [
+    "TheClooneyCollection/apk-transfer-kit (2025, 5 stars)",
+    "TheClooneyCollection/project-joy (2025)",
+    "TheClooneyCollection/project-luna (2025)",
+    "TheClooneyCollection/project-top-secret (2025)",
+    "TheClooneyCollection/ansible-role-umami (2025)",
+    "TheClooneyCollection/codex-prompts (2025)",
+    "TheClooneyCollection/swift-tiny-objects (2025)",
+    "NicholasClooney/3D-Models (2025)",
+    "NicholasClooney/project-vault (2025)"
+  ],
+  "questions_for_nicholas": [
+    "Cosmic Civilization Builder（cosmos.clooney.io）在博客 Projects 页上，但没有公开仓库。它算开源项目吗？要不要放进展示页？",
+    "四个 fork（fork-VeRantyx、fork-tidepool-fm1、fork-OpenXR-OSX、fork-tailscale-sentinel）是别人的项目。要不要单独做一栏“我参与或改过的项目”，还是不放？",
+    "2026-04-16 的文章 rtc-bridge 打了 open-source 标签，但我没找到公开的 rtc-bridge 仓库。",
+    "Project Stone Age 的许可证是 PolyForm Noncommercial（非商用）。页面标题用“open source”还是“built in the open / 公开项目”？",
+    "project-ecoflow、ProjectDawn、ghostty-theme-picker、ProjectSpire 等仓库没检测到 LICENSE，要不要先补上再展示？",
+    "tmux-agents v2.10.0 提到的 website 地址是什么？",
+    "SwiftyBites 和 Swift 系列文章的对应关系是我推断的，对吗？"
+  ],
+  "forks_not_included": [
+    "NicholasClooney/fork-VeRantyx (上游 Ag3497120/VeRantyx)",
+    "NicholasClooney/fork-tidepool-fm1 (上游 pjh-133/tidepool-fm1)",
+    "NicholasClooney/fork-OpenXR-OSX",
+    "NicholasClooney/fork-tailscale-sentinel"
+  ],
+  "year_numbers": {
+    "new_public_repos_2026_non_fork": 15,
+    "blog_posts_2026": 41,
+    "tmux_agents_versions": 57,
+    "skills_count": 19,
+    "subspace_themes": 11,
+    "most_starred_new_project": "project-stone-age (11)",
+    "as_of": "2026-12-23",
+    "note": "star 数和日期来自 GitHub 公开搜索结果；文章数来自博客首页第 1 到 5 页。"
+  }
+}

@@ -1,0 +1,552 @@
+- id: sun
+  scheme: light
+  label: Sun (black / washed-yellow)
+  classes:
+    - black
+    - bg-washed-yellow
+  midtoneClass: gold
+  accent: '#E7040F'
+  project:
+    tagActiveColor: '#ECE9E9'
+  tokens:
+    light:
+      bg: '#fffceb'
+      ink: '#000'
+      muted: '#756000'
+      accent: '#E7040F'
+      rule: '#d9d4b0'
+      surface: '#fffef5'
+    font:
+      body: Arial, 'Noto Sans SC', 'PingFang SC', sans-serif
+      display: Arial, 'Noto Sans SC', 'PingFang SC', sans-serif
+      mono: ui-monospace, monospace, 'Noto Sans SC', 'PingFang SC', sans-serif
+    radius: 4px
+  replaces: []
+  hidden: true
+- id: default
+  scheme: light
+  label: Default
+  classes:
+    - black
+    - bg-white
+  midtoneClass: mid-gray
+  accent: '#00449E'
+  project:
+    tagActiveColor: '#ECE9E9'
+  tokens:
+    light:
+      bg: '#fff'
+      ink: '#000'
+      muted: '#555'
+      accent: '#00449E'
+      rule: '#ccc'
+      surface: '#f4f4f4'
+    font:
+      body: Arial, 'Noto Sans SC', 'PingFang SC', sans-serif
+      display: Arial, 'Noto Sans SC', 'PingFang SC', sans-serif
+      mono: ui-monospace, monospace, 'Noto Sans SC', 'PingFang SC', sans-serif
+    radius: 4px
+  replaces: []
+  hidden: true
+- id: mint
+  scheme: light
+  label: Mint (black / washed-green)
+  classes:
+    - black
+    - bg-washed-green
+  midtoneClass: dark-green
+  accent: '#137752'
+  project:
+    tagActiveColor: '#ECE9E9'
+  tokens:
+    light:
+      bg: '#e8fdf5'
+      ink: '#000'
+      muted: '#137752'
+      accent: '#137752'
+      rule: '#bddbcc'
+      surface: '#f6fffb'
+    font:
+      body: Arial, 'Noto Sans SC', 'PingFang SC', sans-serif
+      display: Arial, 'Noto Sans SC', 'PingFang SC', sans-serif
+      mono: ui-monospace, monospace, 'Noto Sans SC', 'PingFang SC', sans-serif
+    radius: 4px
+  replaces: []
+  hidden: true
+- id: grape
+  scheme: dark
+  label: Grape (near-white / purple)
+  classes:
+    - near-white
+    - bg-purple
+  midtoneClass: light-purple
+  accent: '#FFA3D7'
+  project:
+    tagActiveColor: '#2D113B'
+  tokens:
+    dark:
+      bg: '#5e2ca5'
+      ink: '#f4f4f4'
+      muted: '#d4bbf5'
+      accent: '#FFA3D7'
+      rule: '#9872c9'
+      surface: '#48217e'
+    font:
+      body: Arial, 'Noto Sans SC', 'PingFang SC', sans-serif
+      display: Arial, 'Noto Sans SC', 'PingFang SC', sans-serif
+      mono: ui-monospace, monospace, 'Noto Sans SC', 'PingFang SC', sans-serif
+    radius: 4px
+  replaces: []
+  hidden: true
+- id: charcoal
+  scheme: dark
+  label: Charcoal (near-white / mid-gray)
+  classes:
+    - near-white
+    - bg-mid-gray
+  midtoneClass: light-silver
+  accent: '#CCCCCC'
+  project:
+    tagActiveColor: '#1A1A1A'
+  tokens:
+    dark:
+      bg: '#555'
+      ink: '#f4f4f4'
+      muted: '#ddd'
+      accent: '#ccc'
+      rule: '#999'
+      surface: '#444'
+    font:
+      body: Arial, 'Noto Sans SC', 'PingFang SC', sans-serif
+      display: Arial, 'Noto Sans SC', 'PingFang SC', sans-serif
+      mono: ui-monospace, monospace, 'Noto Sans SC', 'PingFang SC', sans-serif
+    radius: 4px
+  replaces: []
+  hidden: true
+- id: deep-blue
+  scheme: dark
+  label: Deep Blue (white / dark-blue)
+  classes:
+    - white
+    - bg-dark-blue
+  midtoneClass: light-blue
+  accent: '#CDECFF'
+  project:
+    tagActiveColor: '#012A63'
+  tokens:
+    dark:
+      bg: '#00449e'
+      ink: '#fff'
+      muted: '#cdecff'
+      accent: '#cdecff'
+      rule: '#7396c3'
+      surface: '#003477'
+    font:
+      body: Arial, 'Noto Sans SC', 'PingFang SC', sans-serif
+      display: Arial, 'Noto Sans SC', 'PingFang SC', sans-serif
+      mono: ui-monospace, monospace, 'Noto Sans SC', 'PingFang SC', sans-serif
+    radius: 4px
+  replaces: []
+  hidden: true
+- id: midnight
+  scheme: dark
+  label: Midnight (near-white / navy)
+  classes:
+    - near-white
+    - bg-navy
+  midtoneClass: moon-gray
+  accent: '#96CCFF'
+  project:
+    tagActiveColor: '#001B44'
+  tokens:
+    dark:
+      bg: '#001b44'
+      ink: '#f4f4f4'
+      muted: '#ccc'
+      accent: '#96ccff'
+      rule: '#506580'
+      surface: '#08284f'
+    font:
+      body: Arial, 'Noto Sans SC', 'PingFang SC', sans-serif
+      display: Arial, 'Noto Sans SC', 'PingFang SC', sans-serif
+      mono: ui-monospace, monospace, 'Noto Sans SC', 'PingFang SC', sans-serif
+    radius: 4px
+  replaces: []
+  hidden: true
+- id: terminal
+  scheme: dark
+  label: Terminal (green / near-black)
+  classes:
+    - near-white
+    - bg-near-black
+  midtoneClass: light-green
+  accent: '#33FF66'
+  project:
+    tagActiveColor: '#0A2A0A'
+  tokens:
+    dark:
+      bg: '#111'
+      ink: '#f4f4f4'
+      muted: '#9eebcf'
+      accent: '#33ff66'
+      rule: '#555'
+      surface: '#222'
+    font:
+      body: Arial, 'Noto Sans SC', 'PingFang SC', sans-serif
+      display: Arial, 'Noto Sans SC', 'PingFang SC', sans-serif
+      mono: ui-monospace, monospace, 'Noto Sans SC', 'PingFang SC', sans-serif
+    radius: 4px
+  replaces: []
+  hidden: true
+  retired: true
+- id: paper
+  label: Warm Paper
+  description: Warm paper, serif reading type and deep ink.
+  shots:
+    light: /assets/images/theme-previews/paper-light.webp
+    dark: /assets/images/theme-previews/paper-dark.webp
+  scheme: both
+  replaces:
+    - sun
+    - mint
+  tokens:
+    light:
+      bg: '#d3c6a8'
+      ink: '#20271c'
+      muted: '#4b5540'
+      accent: '#2c3e20'
+      rule: '#b9af95'
+      surface: '#eee5cf'
+      code: '#e0d6be'
+    dark:
+      bg: '#242820'
+      ink: '#fff8e8'
+      muted: '#c6d0ae'
+      accent: '#e0edc6'
+      rule: '#72765f'
+      surface: '#30372b'
+      code: '#242820'
+    font:
+      body: Palatino, 'Palatino Linotype', Georgia, 'Noto Sans SC', 'PingFang SC', sans-serif
+      display: Palatino, 'Palatino Linotype', Georgia, 'Noto Sans SC', 'PingFang SC', sans-serif
+      mono: '''Courier New'', Menlo, Consolas, ''Noto Sans SC'', ''PingFang SC'', sans-serif'
+    radius: 0px
+- id: swiss
+  label: Swiss
+  description: Strict grid, sharp type and precise colour.
+  shots:
+    light: /assets/images/theme-previews/swiss-light.webp
+    dark: /assets/images/theme-previews/swiss-dark.webp
+  scheme: both
+  replaces:
+    - default
+  tokens:
+    light:
+      bg: '#f7f7f5'
+      ink: '#161616'
+      muted: '#555555'
+      accent: '#164bd1'
+      rule: '#b7b7b7'
+      surface: '#e9edf4'
+      red: '#b92320'
+    dark:
+      bg: '#101522'
+      ink: '#f5f5f5'
+      muted: '#bdc6d8'
+      accent: '#8aaaff'
+      rule: '#515d72'
+      surface: '#202b42'
+      red: '#ff8982'
+    font:
+      body: '''Helvetica Neue'', Helvetica, Arial, ''Noto Sans SC'', ''PingFang SC'', sans-serif'
+      display: '''Helvetica Neue'', Helvetica, Arial, ''Noto Sans SC'', ''PingFang SC'', sans-serif'
+      mono: '''Courier New'', Menlo, Consolas, ''Noto Sans SC'', ''PingFang SC'', sans-serif'
+    radius: 0px
+- id: brutalist
+  label: Brutalist
+  description: Hard edges, heavy type and bold colour blocks.
+  shots:
+    light: /assets/images/theme-previews/brutalist-light.webp
+    dark: /assets/images/theme-previews/brutalist-dark.webp
+  scheme: both
+  replaces:
+    - id: charcoal
+      mode: dark
+  tokens:
+    light:
+      bg: '#fafafa'
+      ink: '#111111'
+      muted: '#444444'
+      accent: '#164bd1'
+      rule: '#111111'
+      surface: '#e9edf4'
+      blue: '#164bd1'
+      coral: '#ff897e'
+      mint: '#83d7bb'
+      yellow: '#ffde00'
+    dark:
+      bg: '#101522'
+      ink: '#f5f5f5'
+      muted: '#bdc6d8'
+      accent: '#9cb7ff'
+      rule: '#f5f5f5'
+      surface: '#202b42'
+      blue: '#164bd1'
+      coral: '#ff897e'
+      mint: '#83d7bb'
+      yellow: '#ffde00'
+    font:
+      body: Arial, Helvetica, 'Noto Sans SC', 'PingFang SC', sans-serif
+      display: Arial, Helvetica, 'Noto Sans SC', 'PingFang SC', sans-serif
+      mono: '''Courier New'', Menlo, Consolas, ''Noto Sans SC'', ''PingFang SC'', sans-serif'
+    radius: 0px
+- id: zine
+  label: Zine
+  description: Playful borders, stickers and old-web charm.
+  shots:
+    light: /assets/images/theme-previews/zine-light.webp
+    dark: /assets/images/theme-previews/zine-dark.webp
+  scheme: both
+  replaces: []
+  tokens:
+    light:
+      bg: '#173cc9'
+      ink: '#161441'
+      muted: '#51496c'
+      accent: '#173cc9'
+      rule: '#161441'
+      surface: '#f4edd9'
+      paper: '#fffef3'
+      pink: '#ff9dce'
+      yellow: '#fff279'
+    dark:
+      bg: '#142370'
+      ink: '#f9f2ff'
+      muted: '#d4c7e5'
+      accent: '#b7c7ff'
+      rule: '#bfb0e2'
+      surface: '#333052'
+      paper: '#252342'
+      pink: '#ff9dce'
+      yellow: '#fff279'
+    font:
+      body: Verdana, 'Noto Sans SC', 'PingFang SC', sans-serif
+      display: Verdana, 'Noto Sans SC', 'PingFang SC', sans-serif
+      mono: '''Courier New'', Menlo, Consolas, ''Noto Sans SC'', ''PingFang SC'', sans-serif'
+    radius: 0px
+- id: glass
+  label: Soft Glass
+  description: Frosted panels with soft colour and calm type.
+  shots:
+    light: /assets/images/theme-previews/glass-light.webp
+    dark: /assets/images/theme-previews/glass-dark.webp
+  scheme: both
+  replaces: []
+  tokens:
+    light:
+      bg: '#e7e8f8'
+      ink: '#25243e'
+      muted: '#55536c'
+      accent: '#503a94'
+      rule: '#b6b2ce'
+      surface: '#ffffffa8'
+      paper: '#f5f4fc'
+      rim: '#ffffffb0'
+      field-one: '#bce9f760'
+      field-two: '#b39adf50'
+    dark:
+      bg: '#11182c'
+      ink: '#eeecfa'
+      muted: '#c9c6dd'
+      accent: '#d1c2ff'
+      rule: '#73708f'
+      surface: '#252943ed'
+      paper: '#252943'
+      rim: '#ffffff30'
+      field-one: '#344d7550'
+      field-two: '#67518b40'
+    font:
+      body: '''Avenir Next'', Avenir, ''Segoe UI'', ''Noto Sans SC'', ''PingFang SC'', sans-serif'
+      display: Georgia, 'Noto Sans SC', 'PingFang SC', sans-serif
+      mono: Menlo, Consolas, 'Noto Sans SC', 'PingFang SC', sans-serif
+    radius: 28px
+- id: liquid-glass-light
+  label: Liquid Glass Light
+  description: Translucent panels over a soft landscape.
+  shots:
+    light: /assets/images/theme-previews/liquid-glass-light-light.webp
+  scheme: light
+  family: liquid-glass
+  replaces: []
+  tokens:
+    light:
+      bg: '#eeefeb'
+      ink: '#1e2923'
+      muted: '#414f46'
+      accent: '#256048'
+      rule: '#344e3845'
+      surface: '#ffffff90'
+      paper: '#fbfcf8'
+      rim: '#ffffffee'
+      selected: '#ffffffb8'
+      field-one: '#adc3a0'
+      field-two: '#ccd7b770'
+      glass-rgb: 255 255 255
+      opaque: '#f2f4ed'
+    font:
+      body: '-apple-system, BlinkMacSystemFont, ''Segoe UI'', ''Noto Sans SC'', ''PingFang SC'', sans-serif'
+      display: '-apple-system, BlinkMacSystemFont, ''Segoe UI'', ''Noto Sans SC'', ''PingFang SC'', sans-serif'
+      mono: Menlo, Consolas, 'Noto Sans SC', 'PingFang SC', sans-serif
+    radius: 36px
+  pair: liquid-glass-dark
+- id: liquid-glass-dark
+  label: Liquid Glass Dark
+  description: Translucent panels over flowing colour.
+  shots:
+    dark: /assets/images/theme-previews/liquid-glass-dark-dark.webp
+  paletteShots:
+    aurora: /assets/images/theme-previews/liquid-glass-dark-dark.webp
+    indigo: /assets/images/theme-previews/liquid-glass-dark-indigo.webp
+  scheme: dark
+  family: liquid-glass
+  pair: liquid-glass-light
+  replaces:
+    - id: midnight
+      mode: dark
+  tokens:
+    dark:
+      bg: '#101d20'
+      ink: '#f7f6f0'
+      muted: '#deded5'
+      accent: '#a7e8dc'
+      rule: '#ffffff30'
+      surface: '#121c228c'
+      paper: rgb(18 28 34 / .78)
+      rim: '#ffffff38'
+      selected: '#ffffff20'
+      field-one: '#69518d'
+      field-two: '#24766d'
+      glass-rgb: 18 28 34
+      opaque: '#17252b'
+    font:
+      body: '-apple-system, BlinkMacSystemFont, ''Segoe UI'', ''Noto Sans SC'', ''PingFang SC'', sans-serif'
+      display: '-apple-system, BlinkMacSystemFont, ''Segoe UI'', ''Noto Sans SC'', ''PingFang SC'', sans-serif'
+      mono: Menlo, Consolas, 'Noto Sans SC', 'PingFang SC', sans-serif
+    radius: 36px
+  palettes:
+    - id: aurora
+      label: Aurora
+      tokens:
+        bg: '#101d20'
+        ink: '#f7f6f0'
+        muted: '#deded5'
+        accent: '#a7e8dc'
+        rule: '#ffffff30'
+        surface: rgb(18 28 34 / .55)
+        paper: rgb(18 28 34 / .78)
+        rim: '#ffffff38'
+        selected: '#ffffff20'
+        field-one: '#69518d'
+        field-two: '#24766d'
+        glass-rgb: 18 28 34
+        opaque: '#17252b'
+    - id: indigo
+      label: Indigo
+      tokens:
+        bg: '#101522'
+        ink: '#f7f6f0'
+        muted: '#deded5'
+        accent: '#b9caff'
+        rule: '#ffffff30'
+        surface: rgb(18 24 43 / .55)
+        paper: rgb(18 24 43 / .78)
+        rim: '#ffffff38'
+        selected: '#ffffff20'
+        field-one: '#4a64b8'
+        field-two: '#343a77'
+        glass-rgb: 18 24 43
+        opaque: '#171f33'
+- id: starship
+  label: Starship
+  description: Crisp panels and quiet instrument colours.
+  shots:
+    light: /assets/images/theme-previews/starship-light.webp
+    dark: /assets/images/theme-previews/starship-dark.webp
+  scheme: both
+  replaces:
+    - deep-blue
+  tokens:
+    light:
+      bg: '#f2f5f5'
+      ink: '#1d303b'
+      muted: '#526570'
+      accent: '#246578'
+      rule: '#bdcdd3'
+      surface: '#ffffff'
+      code: '#e6eef0'
+    dark:
+      bg: '#10212b'
+      ink: '#e2edf0'
+      muted: '#b0c5ce'
+      accent: '#94d0e0'
+      rule: '#45606e'
+      surface: '#192f3c'
+      code: '#0a1a23'
+    font:
+      body: '''Avenir Next'', Avenir, ''Segoe UI'', ''Noto Sans SC'', ''PingFang SC'', sans-serif'
+      display: '''Avenir Next'', Avenir, ''Segoe UI'', ''Noto Sans SC'', ''PingFang SC'', sans-serif'
+      mono: Menlo, Consolas, 'Noto Sans SC', 'PingFang SC', sans-serif
+    radius: 3px
+- id: retro-futurist
+  label: Retro sci-fi
+  description: Space-age posters, chunky type and orbit art.
+  shots:
+    light: /assets/images/theme-previews/retro-futurist-light.webp
+    dark: /assets/images/theme-previews/retro-futurist-dark.webp
+  scheme: both
+  replaces: []
+  tokens:
+    light:
+      bg: '#eee0ba'
+      ink: '#35223a'
+      muted: '#685064'
+      accent: '#934333'
+      rule: '#725369'
+      surface: '#fbf2d9'
+      code: '#e5d5b2'
+    dark:
+      bg: '#251b30'
+      ink: '#f5e8ca'
+      muted: '#d3bdca'
+      accent: '#f0ae83'
+      rule: '#a98992'
+      surface: '#33233c'
+      code: '#1c1525'
+    font:
+      body: '''Trebuchet MS'', ''Noto Sans SC'', ''PingFang SC'', sans-serif'
+      display: Rockwell, 'Cooper Black', Georgia, 'Noto Sans SC', 'PingFang SC', sans-serif
+      mono: Menlo, Consolas, 'Noto Sans SC', 'PingFang SC', sans-serif
+    radius: 0px
+- id: holo
+  label: Halo
+  description: Neon holographic type on near-black. Dark only.
+  shots:
+    dark: /assets/images/theme-previews/holo-dark.webp
+  scheme: dark
+  replaces:
+    - grape
+  tokens:
+    dark:
+      bg: '#080f26'
+      ink: '#e0e9f9'
+      muted: '#b9c6e0'
+      accent: '#99edf2'
+      rule: '#4e628b'
+      surface: '#101e38'
+      code: '#0a142b'
+      feature-end: '#151c38'
+    font:
+      body: '''Avenir Next'', ''Segoe UI'', ''Noto Sans SC'', ''PingFang SC'', sans-serif'
+      display: '''Avenir Next'', ''Segoe UI'', ''Noto Sans SC'', ''PingFang SC'', sans-serif'
+      mono: Menlo, Consolas, 'Noto Sans SC', 'PingFang SC', sans-serif
+    radius: 0px
