@@ -10,7 +10,7 @@ tags:
   - python
   - product-engineering
 excerpt: |
-  I love trading in Elite Dangerous. Buy at A, fly to B, sell, buy something else, fly back to A, sell again. And I love flying the ship. That second part matters more than it sounds, because it’s the reason EDControlRoom was never meant to be an autopilot. 🚀
+  All I wanted was fewer menus. Seven months, 1,143 commits and 52 releases later, I had a small data platform. The agents wrote the code and I rarely read it. What I kept for myself was the shape, and that’s the part that held up: a friend is now building their own features on top of it.
 ---
 
 All I wanted was fewer menus. Seven months later I had a small data platform, and I had deleted the first product I shipped. 😅
