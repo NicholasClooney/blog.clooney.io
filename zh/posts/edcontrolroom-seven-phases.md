@@ -1,7 +1,7 @@
 ---
 title: "我只是想在 Mac 上跑商顺一点，结果事情升级得太 FAST 了"
 date: 2026-12-24
-time: "23:45"
+time: "23:30"
 tags:
   - elite-dangerous
   - ai
