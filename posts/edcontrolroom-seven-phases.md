@@ -1,8 +1,7 @@
 ---
 title: "I Just Wanted Smoother Trade Runs on My Mac. It Escalated FAST."
 date: 2026-12-24
-time: "11:30"
-draft: true
+time: "23:45"
 tags:
   - elite-dangerous
   - ai
