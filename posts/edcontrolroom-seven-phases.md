@@ -1,5 +1,5 @@
 ---
-title: "Seven Phases, One Foundation: How EDControlRoom Grew Into Itself"
+title: "I Just Wanted Smoother Trade Runs on My Mac. It Escalated FAST."
 date: 2026-12-24
 time: "11:30"
 draft: true
@@ -13,6 +13,12 @@ excerpt: |
   I love trading in Elite Dangerous. Buy at A, fly to B, sell, buy something else, fly back to A, sell again. And I love flying the ship. That second part matters more than it sounds, because it’s the reason EDControlRoom was never meant to be an autopilot. 🚀
 ---
 
+All I wanted was fewer menus. Seven months later I had a small data platform, and I had deleted the first product I shipped. 😅
+
+The features aren’t the interesting part. A handful of decisions are: go fast, but keep the architecture mine. Slow down, twice, to lay a foundation. Keep the data in one place. Retire the thing that’s been replaced, even when it’s your v1.0.0. The foundation outlived that first product, and a friend is now building their own features on top of it.
+
+Here’s how it escalated, starting with why.
+
 I love trading in Elite Dangerous. Buy at A, fly to B, sell, buy something else, fly back to A, sell again. And I love flying the ship. That second part matters more than it sounds, because it’s the reason EDControlRoom was never meant to be an autopilot. 🚀
 
 EDControlRoom is my control room for traders and haulers: a web app on my home network that knows the markets, ranks the routes, remembers every haul and connects every machine I play on. It started on 25 May 2026 as a way to play on my Mac. Seven months, 1,143 commits and 52 releases later, it’s a small data platform that a friend of mine is now building their own features on.
@@ -21,13 +27,13 @@ What I’m proudest of isn’t any one feature. It’s that the whole thing grew
 
 ## Contents
 
-1. **What it is today.** One paragraph and one picture. For everyone.
-2. **The seven phases at a glance.** One row per phase. Start here if you’re thinking about working with me.
-3. **How I work with my agents.** Fast and furious, but the architecture is mine.
-4. **Others can build on it.** How a friend built Wayfinder and Standings on top.
-5. **Every step stood on the last.** The engineering story, phase by phase. For engineers.
-6. **What I’d change if I started again.** The UI, and the React question.
-7. **For players.** What it can do for you today.
+1. **[What it is today](#1.-what-it-is-today).** One paragraph and one picture. For everyone.
+2. **[The seven phases at a glance](#2.-the-seven-phases-at-a-glance).** One row per phase. Start here if you’re thinking about working with me.
+3. **[How I work with my agents](#3.-how-i-work-with-my-agents).** Fast and furious, but the architecture is mine.
+4. **[Others can build on it](#4.-others-can-build-on-it).** How a friend built Wayfinder and Standings on top.
+5. **[Every step stood on the last](#5.-every-step-stood-on-the-last).** The engineering story, phase by phase. For engineers.
+6. **[What I’d change if I started again](#6.-what-i%E2%80%99d-change-if-i-started-again).** The UI, and the React question.
+7. **[For players](#7.-for-players%3A-what-it-can-do-for-you-today).** What it can do for you today.
 
 **Short on time?** Read [phase 7](#phase-7%3A-v2.0.0%2C-web-only-(2-december%2C-1-day)) in section 5, the v2.0.0 clean-up. It’s the clearest example in this project of the engineering judgment I keep for myself: after months of fast and furious, deciding it was time to stop adding features, tidy up the codebase, and retire the terminal UI that v1.0.0 had been.
 
@@ -40,6 +46,8 @@ Every machine I play on (my gaming PC, my MacBook, my Steam Deck) runs a copy ne
 ![One hub owns the data, and every machine and browser shares it](/assets/images/edcontrolroom-seven-phases/edcontrolroom-hub.svg)
 
 On top of that data sit the things I actually use: round trips ranked by profit per hour, the best deal between any two markets, haul history by route, commodity and ship, voice callouts, and a one-tap button board. There’s an optional assisted haul loop too, but it can get you into trouble with Frontier’s Terms of Use. That’s why we built **Track only**: it counts the trips you fly and trade by hand without sending a single key, so it stays within the terms for anyone who doesn’t want that risk.
+
+![The Routes page: round trips from live EDDN data, ranked by profit per hour](/assets/images/edcontrolroom-seven-phases/routes.jpg)
 
 Under the hood it’s about 42,000 lines of Python, 12,000 lines of plain JavaScript, HTML and CSS with no build step, and about 1,500 tests. It runs on macOS, Windows and Linux, it’s MIT licensed, and it’s [on GitHub](https://github.com/TheClooneyCollection/EDControlRoom).
 
@@ -92,6 +100,8 @@ What they needed was already there:
 
 So with the help of AI, a feature my friend had been wanting turned out to be easy to build. Sixteen commits, all theirs.
 
+![Wayfinder, built by my friend on top of EDControlRoom: an ordered route for the missions you have accepted](/assets/images/edcontrolroom-seven-phases/wayfinder.jpg)
+
 This is the part I’m proudest of. Building something for yourself is fun. Seeing someone else pick it up and find that the pieces they need are already there feels like the real test of whether the foundation was any good.
 
 If you’re reading this as someone who might want to work with me: I choose how I build based on the constraints. Fast and furious works well for personal projects and fast prototyping. I can also lean to the other end of AI-assisted engineering: attentive and meticulous, making every small decision myself and letting the AI be more of a helper. And anything in between.
@@ -102,7 +112,7 @@ This is the engineering story. For each phase: what was bothering me at the time
 
 ### Phase 1: a Mac-first base (25 May – 5 June, 12 days)
 
-**The pain.** I play Elite Dangerous on my Mac, through CrossOver. I wanted a system that worked there. There was an older autopilot for Windows out there, and we read its code. It did shape some of our thinking, and the project still credits that original autopilot work by SKai2. But most of EDControlRoom was written fresh, for the Mac, rather than ported.
+**The pain.** I really enjoy flying and hauling. What I don’t enjoy is the busy loop around the stations: navigating through lots of menus, with lots of keyboard smashing, at every single stop. That’s why I wanted this at the very beginning. I play Elite Dangerous on my Mac, through CrossOver, so I wanted a system that worked there. There was an older autopilot for Windows out there, and we read its code. It did shape some of our thinking, and the project still credits that original autopilot work by SKai2. But most of EDControlRoom was written fresh, for the Mac, rather than ported.
 
 **What was there.** Nothing of ours yet. Just the game, and its journal: a log file the game writes as you play, one event per line.
 
@@ -115,6 +125,8 @@ This is the engineering story. For each phase: what was bothering me at the time
 **What was there.** Phase 1’s key input and the journal events.
 
 **How long.** v1.0.0 shipped on 7 June, two weeks after the first commit: a terminal UI with live ship status and the haul loop. Then eleven releases in four days, and Windows support on 8 June. On 10 June it got the name it has now: EDControlRoom, not “autopilot”.
+
+[![Hauling in VR with the terminal Control Room open in the cockpit, click to watch the live stream on YouTube](/assets/images/edcontrolroom-seven-phases/haul-vr.jpg)](https://www.youtube.com/live/YKbz7xtc22Q?t=6014s)
 
 ### Phase 3: laying the foundation, twice (15 June – 1 July, about 2 weeks)
 
@@ -134,6 +146,8 @@ That was the push to move away from a single app and split it into a server that
 
 **How long.** The haul web page was wired to the backend on 4 July. Multi-leg hauls followed the next day, then station travel assist, then neutron-star routes from Spansh in v1.22.0 on 14 July. From here on, the web slowly took over from the terminal.
 
+![The two-way haul page: the haul loop, its steps and the session stats in the browser](/assets/images/edcontrolroom-seven-phases/two-way-haul.jpg)
+
 Then I went on holiday and got busy with other things. Almost four months passed with no code at all, just a round of README work in September.
 
 ### Phase 5: back in November, breadth and the Hub (5 – 12 November, 8 days)
@@ -143,6 +157,8 @@ Then I went on holiday and got busy with other things. Almost four months passed
 **What was there.** Everything from June: the server-client architecture, the data stream, and a way to send commands. **The Hub didn’t need new plumbing.** It needed the old plumbing pointed somewhere new.
 
 **How long.** Linux and Steam Deck input landed on 8 November, a web button board on 9 November, and trade routes from the live EDDN market feed on 10 November.
+
+![The Controls page: one-tap flight and nav routines, plus the voice settings](/assets/images/edcontrolroom-seven-phases/controls.jpg)
 
 Then the Hub: three roles (hub, peer and standalone), with the hub owning the data and peers sending everything they learn up to it. All eight steps of the plan were built and tested with a Mac hub and a Windows peer on one day, 11 November: 114 commits and six releases. 🤯
 
@@ -204,4 +220,15 @@ It runs on macOS (through CrossOver), Windows and Linux. Getting started is thre
 
 I built EDControlRoom for me: to make the trade runs I love a little smoother on a Mac, without taking the flying away. I didn’t plan the seven phases. Each one just followed from the last, because the thing before it was already there.
 
-The best proof of that came after v2.0.0, when a friend wanted something I’d never built, and found that most of it was already waiting for them. o7
+The best proof of that came after v2.0.0, when a friend wanted something I’d never built, and found that most of it was already waiting for them.
+
+So that’s what “fewer menus” escalated into. Looking back, no single feature carried it. A few decisions did: go fast, but own the shape. Stop and lay a foundation when the code can’t give you what you want. Keep the data in one place. Retire what’s been replaced.
+
+If any of that sounds like your kind of thing:
+
+- **Try it.** The [README](https://github.com/TheClooneyCollection/EDControlRoom) gets you going in three commands.
+- **Say hi** on the Discord.
+- **Build on it**, like my friend did. It’s MIT licensed, and the pieces are already there.
+- **Work with me.** If you’d like to build something together, [get in touch](/about/).
+
+o7
