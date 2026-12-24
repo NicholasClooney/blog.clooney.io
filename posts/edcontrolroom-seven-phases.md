@@ -13,23 +13,25 @@ excerpt: |
   All I wanted was fewer menus. Seven months, 1,143 commits and 52 releases later, I had a small data platform. The agents wrote the code and I rarely read it. What I kept for myself was the shape, and that’s the part that held up: a friend is now building their own features on top of it.
 ---
 
-All I wanted was fewer menus. Seven months later I had a small data platform, and I had deleted the first product I shipped. 😅
+All I wanted was fewer menus. Seven months later I had a small data platform, 1,500+ tests, 1,100+ commits and 52 releases. The agents wrote the code and I *rarely* read it. What I kept for myself was the shape of the big picture and the guiding principles, and that's the part that held up over time. Now, a friend is building their own features on top of this strong foundation.
 
-The features aren’t the interesting part. A handful of decisions are: go fast, but keep the architecture mine. Slow down, twice, to lay a foundation. Keep the data in one place. Retire the thing that’s been replaced, even when it’s your v1.0.0. The foundation outlived that first product, and a friend is now building their own features on top of it.
+Here’s how it escalated, starting with **the why**.
 
-Here’s how it escalated, starting with why.
+I love hauling in Elite Dangerous. Think of it as the space/sci-fi version of Truck Simulator.
 
-I love trading in Elite Dangerous. Buy at A, fly to B, sell, buy something else, fly back to A, sell again. And I love flying the ship. That second part matters more than it sounds, because it’s the reason EDControlRoom was never meant to be an autopilot. 🚀
+Buy at station A, fly to station B, sell, buy something else, fly back to A, sell again. And I love flying the ship. That's why EDControlRoom was never meant to be an autopilot. 🚀
 
-EDControlRoom is my control room for traders and haulers: a web app on my home network that knows the markets, ranks the routes, remembers every haul and connects every machine I play on. It started on 25 May 2026 as a way to play on my Mac. Seven months, 1,143 commits and 52 releases later, it’s a small data platform that a friend of mine is now building their own features on.
+But I *hated* the game loop near the stations. It revolves mostly around in-game menus that just take you out of the game, out of the immersion.
 
-What I’m proudest of isn’t any one feature. It’s that the whole thing grew one step at a time, and each step stood on the one before it. This post tells that story. It’s long, so here’s a map: pick the part you came for.
+EDControlRoom is the solution. It's my control room for traders and haulers: a web app on my home network that knows the markets, ranks the routes, remembers every haul, connects every machine I play on, and "helps" with the near-station in-game menus. It started on 25 May 2026 as a way to get smoother play on my Mac.
+
+The best part isn’t any one feature. It’s that the whole thing grew one step at a time, and each step stood on the one before it. This post tells that story. It’s long, so here’s a map: pick the part you came for.
 
 ## Contents
 
-1. **[What it is today](#1.-what-it-is-today).** One paragraph and one picture. For everyone.
-2. **[The seven phases at a glance](#2.-the-seven-phases-at-a-glance).** One row per phase. Start here if you’re thinking about working with me.
-3. **[How I work with my agents](#3.-how-i-work-with-my-agents).** Fast and furious, but the architecture is mine.
+1. **[What it is today](#1.-what-it-is-today).** The quick tour: what it does and how the pieces fit together.
+2. **[The seven phases at a glance](#2.-the-seven-phases-at-a-glance).** The whole story in one table.
+3. **[How I work with my agents](#3.-how-i-work-with-my-agents).** Fast and furious, but the architecture is mine. Start here if you’re thinking about working with me.
 4. **[Others can build on it](#4.-others-can-build-on-it).** How a friend built Wayfinder and Standings on top.
 5. **[Every step stood on the last](#5.-every-step-stood-on-the-last).** The engineering story, phase by phase. For engineers.
 6. **[What I’d change if I started again](#6.-what-i%E2%80%99d-change-if-i-started-again).** The UI, and the React question.
@@ -41,7 +43,7 @@ What I’m proudest of isn’t any one feature. It’s that the whole thing grew
 
 EDControlRoom is a control room for Elite Dangerous traders and haulers that you open in a browser, on any device on your network.
 
-Every machine I play on (my gaming PC, my MacBook, my Steam Deck) runs a copy next to the game. Each copy reads the game’s journal, so it always knows where the ship is, what’s in the hold and what just happened. One of them is the **hub**. The hub owns the data: a local market database fed by the community’s live EDDN feed (about 250 MB for 30,000+ markets), every journal event from every machine, and every haul I’ve ever flown. The others are **peers**: they send everything they learn up to the hub, and the hub can watch and drive any of them. Then any browser on the network, my phone, a laptop, even a Vision Pro headset in the middle of a VR session, opens one tab and sees all of it.
+Every machine I play on (my gaming PC, my MacBook, my Steam Deck) runs a copy next to the game. Each copy reads the game’s journal, so it always knows where the ship is, what’s in the hold and what just happened. One of them is the **hub**. The hub owns the data: a local market database fed by the community’s live EDDN feed (about 250 MB for 30,000+ markets), every journal event from every machine, and every haul I’ve ever flown. The others are **peers**: they send everything they learn up to the hub, and the hub can watch and drive any of them. Then any browser on the network, my phone, a laptop, even a Vision Pro headset in the middle of a VR session, opens just one tab, the hub’s, and sees all of it.
 
 <figure>
   <img src="/assets/images/edcontrolroom-seven-phases/edcontrolroom-hub.svg" alt="One hub owns the data, and every machine and browser shares it" style="display: block; width: 100%; height: auto;" />
@@ -104,7 +106,7 @@ What they needed was already there:
 - **The command channel** from the Hub could already send routes and routines to any machine.
 - **The web app** gave them somewhere to put a new page without a build step.
 
-So with the help of AI, a feature my friend had been wanting turned out to be easy to build. Sixteen commits, all theirs.
+So with the help of AI, a feature my friend had been wanting turned out to be easy to build. Seventeen commits so far, all theirs.
 
 <figure>
   <img src="/assets/images/edcontrolroom-seven-phases/wayfinder.jpg" alt="Wayfinder, built by my friend on top of EDControlRoom: an ordered route for the missions you have accepted" style="display: block; width: 100%; height: auto;" />
@@ -125,7 +127,7 @@ This is the engineering story. For each phase: what was bothering me at the time
 
 **What was there.** Nothing of ours yet. Just the game, and its journal: a log file the game writes as you play, one event per line.
 
-**How long.** About two weeks. The first commit, “a new beginning”, landed on 25 May. The trickiest part was getting keys into the game at all. The first approach couldn’t reach the flight controls, so on day two we switched to posting key events through macOS’s own Quartz event system. A journal watcher and the first routine followed on 5 June.
+**How long.** Three days, with a week off in between. The first commit, “a new beginning”, landed on 25 May. The trickiest part was getting keys into the game at all. The first approach couldn’t reach the flight controls, so on day two we switched to posting key events through macOS’s own Quartz event system. A journal watcher and the first routine followed on 5 June.
 
 ### Phase 2: the terminal Control Room (6 – 18 June, 13 days)
 
@@ -142,7 +144,9 @@ This is the engineering story. For each phase: what was bothering me at the time
 
 ### Phase 3: laying the foundation, twice (15 June – 1 July, about 2 weeks)
 
-**The pain.** I was using the terminal UI, but the game runs full screen, and EDControlRoom works by sending key presses, so the game has to stay in the foreground for it to work. That meant I couldn’t use EDControlRoom and the game at the same time. And poor me, I only had one laptop screen. 🥲 My first fix was inside the terminal UI itself: an instant mode and a delayed mode. With the delay on, I could type a command on the laptop and then switch back to the game quickly, and I mean quickly, so the keys landed in the game. It worked, but it kept bothering me, and that bother is what led to everything that came next. So I started using my other laptop, a MacBook Air, as a second monitor: my actual control room for the game. It worked, but it just wasn’t very convenient. What I really wanted was a single interface I could open on any device I liked.
+**The pain.** I was using the terminal UI, but the game runs full screen, and EDControlRoom works by sending key presses, so the game has to stay in the foreground for it to work. That meant I couldn’t use EDControlRoom and the game at the same time. And poor me, I only had one laptop screen. 🥲
+
+My first fix was inside the terminal UI itself: an instant mode and a delayed mode. With the delay on, I could type a command on the laptop and then switch back to the game quickly, and I mean quickly, so the keys landed in the game. It worked, but it kept bothering me, and that bother is what led to everything that came next. So I started using my other laptop, a MacBook Air, as a second monitor: my actual control room for the game. That worked too, but it just wasn’t very convenient. What I really wanted was a single interface I could open on any device I liked.
 
 That was the push to move away from a single app and split it into a server that sits next to the game and clients that just do the presenting. The client could have been a native app or a web app. The web made more sense: every kind of device can open a web page, and we had no real need for a native app. It also suited my friend, who plays on Windows, where I wasn’t sure how well a terminal app would work. And I thought it was simply the better architectural decision anyway.
 
@@ -182,17 +186,17 @@ Then the Hub: three roles (hub, peer and standalone), with the hub owning the da
 
 The same day brought Track only, a README that leads with market intelligence, and a new logo. The next day we removed the old screen-capture pipeline the autopilot idea had needed, and renamed the code package to match the project.
 
-And here’s the part I think is *genius*. The database came first, on 10 November, but the Hub followed very soon after, the very next day. That solved a problem I would otherwise have had: needing the database on every machine, even though it’s the same database. Without the Hub, each machine would keep and update its own copy of the same markets. With it, my whole home network needs only **one copy of the database**. The hub keeps it and listens to EDDN, the peers just send what they see up to the hub, and every page on every machine reads from that one copy.
+And here’s the part I think is *genius*. The database came first, on 10 November, but the Hub followed the very next day. That solved a problem I would otherwise have had: needing the database on every machine, even though it’s the same database. Without the Hub, each machine would keep and update its own copy of the same markets. With it, my whole home network needs only **one copy of the database**. The hub keeps it and listens to EDDN, the peers just send what they see up to the hub, and every page on every machine reads from that one copy.
 
 ### Phase 6: a data platform of its own (13 November – 1 December, about 3 weeks)
 
-**The pain.** For trade routes I’d been using a website called Inara, fetching its best trades with a headless browser. I wanted my own database, so I could do the maths myself. And I have my own travel data, so I could estimate trip times more precisely than any website could. And seeing the estimates getting updated with my own data!
+**The pain.** For trade routes I’d been using a website called Inara, fetching its best trades with a headless browser. I wanted my own database, so I could do the maths myself. And I have my own travel data, so I could estimate trip times more precisely than any website could. And I get to watch the estimates update with my own data!
 
 **What was there.** Phase 5’s local EDDN market database, and the Hub to collect journal events from every machine.
 
 **How long.** The core took three days. On 13 November the hub started keeping every journal event from every machine, and fitting trip times per ship from them. Hosted market snapshots followed on 15 November: a small server listens to EDDN and publishes a fresh snapshot every hour, so a new install has routes to show within seconds. Route recommendations came the same day. The rest followed over the next two weeks: the cheapest markets and nearest station services, fleet carrier management, and import and export for the market database.
 
-The timing was lucky. Right around then, Inara started asking my headless browser to verify it was human. By then we had our own database, so we didn’t need Inara any more. Today every route recommendation and market snapshot is worked out inside EDControlRoom itself. This is the part I’m proudest of. 🥹
+The timing was lucky. Right around then, Inara started asking my headless browser to verify it was human. By then we had our own database, so we didn’t need Inara any more. Today every route recommendation and market snapshot is worked out inside EDControlRoom itself. That one still makes me smile. 🥹
 
 ### Phase 7: v2.0.0, web only (2 December, 1 day)
 
@@ -232,7 +236,7 @@ If you trade or haul in Elite Dangerous, here’s what you get, on your phone, a
 
 There’s also an optional **assisted haul loop**: you fly the jumps, and at each station it does the station work for you. Please read the warning in the README before you use it. Frontier counts more than one in-game action per button press as automation, so the assisted loops break the game’s Terms of Use. Don’t run them on an account you’d mind losing. Routes, Markets, haul history and the Hub just read data. Anything else that sends keys to the game is a single action you trigger yourself, so judge those for yourself.
 
-It runs on macOS (through CrossOver), Windows and Linux. Getting started is three commands, and the [README](https://github.com/TheClooneyCollection/EDControlRoom) walks you through setting up your key bindings first. If you get stuck, come and say hi on the Discord.
+It runs on macOS (through CrossOver), Windows and Linux. Getting started is three commands, and the [README](https://github.com/TheClooneyCollection/EDControlRoom) walks you through setting up your key bindings first. If you get stuck, come and say hi on the [Discord](https://discord.gg/73YSUBhfRG).
 
 ## One last thing
 
@@ -245,7 +249,7 @@ So that’s what “fewer menus” escalated into. Looking back, no single featu
 If any of that sounds like your kind of thing:
 
 - **Try it.** The [README](https://github.com/TheClooneyCollection/EDControlRoom) gets you going in three commands.
-- **Say hi** on the Discord.
+- **Say hi** on the [Discord](https://discord.gg/73YSUBhfRG).
 - **Build on it**, like my friend did. It’s MIT licensed, and the pieces are already there.
 - **Work with me.** If you’d like to build something together, [get in touch](/about/).
 
