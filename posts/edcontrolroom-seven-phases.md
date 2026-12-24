@@ -43,11 +43,17 @@ EDControlRoom is a control room for Elite Dangerous traders and haulers that you
 
 Every machine I play on (my gaming PC, my MacBook, my Steam Deck) runs a copy next to the game. Each copy reads the game’s journal, so it always knows where the ship is, what’s in the hold and what just happened. One of them is the **hub**. The hub owns the data: a local market database fed by the community’s live EDDN feed (about 250 MB for 30,000+ markets), every journal event from every machine, and every haul I’ve ever flown. The others are **peers**: they send everything they learn up to the hub, and the hub can watch and drive any of them. Then any browser on the network, my phone, a laptop, even a Vision Pro headset in the middle of a VR session, opens one tab and sees all of it.
 
-![One hub owns the data, and every machine and browser shares it](/assets/images/edcontrolroom-seven-phases/edcontrolroom-hub.svg)
+<figure>
+  <img src="/assets/images/edcontrolroom-seven-phases/edcontrolroom-hub.svg" alt="One hub owns the data, and every machine and browser shares it" style="display: block; width: 100%; height: auto;" />
+  <figcaption style="text-align: center;">One hub owns the data. Every machine sends what it learns up to it, and any browser on the network sees all of it.</figcaption>
+</figure>
 
 On top of that data sit the things I actually use: round trips ranked by profit per hour, the best deal between any two markets, haul history by route, commodity and ship, voice callouts, and a one-tap button board. There’s an optional assisted haul loop too, but it can get you into trouble with Frontier’s Terms of Use. That’s why we built **Track only**: it counts the trips you fly and trade by hand without sending a single key, so it stays within the terms for anyone who doesn’t want that risk.
 
-![The Routes page: round trips from live EDDN data, ranked by profit per hour](/assets/images/edcontrolroom-seven-phases/routes.jpg)
+<figure>
+  <img src="/assets/images/edcontrolroom-seven-phases/routes.jpg" alt="The Routes page: round trips from live EDDN data, ranked by profit per hour" style="display: block; width: 100%; height: auto;" />
+  <figcaption style="text-align: center;">The Routes page: round trips from the live EDDN feed, ranked by profit per hour.</figcaption>
+</figure>
 
 Under the hood it’s about 42,000 lines of Python, 12,000 lines of plain JavaScript, HTML and CSS with no build step, and about 1,500 tests. It runs on macOS, Windows and Linux, it’s MIT licensed, and it’s [on GitHub](https://github.com/TheClooneyCollection/EDControlRoom).
 
@@ -100,7 +106,10 @@ What they needed was already there:
 
 So with the help of AI, a feature my friend had been wanting turned out to be easy to build. Sixteen commits, all theirs.
 
-![Wayfinder, built by my friend on top of EDControlRoom: an ordered route for the missions you have accepted](/assets/images/edcontrolroom-seven-phases/wayfinder.jpg)
+<figure>
+  <img src="/assets/images/edcontrolroom-seven-phases/wayfinder.jpg" alt="Wayfinder, built by my friend on top of EDControlRoom: an ordered route for the missions you have accepted" style="display: block; width: 100%; height: auto;" />
+  <figcaption style="text-align: center;">Wayfinder, my friend’s mission planner, built on the event store, the market database and the Hub’s command channel.</figcaption>
+</figure>
 
 This is the part I’m proudest of. Building something for yourself is fun. Seeing someone else pick it up and find that the pieces they need are already there feels like the real test of whether the foundation was any good.
 
@@ -126,7 +135,10 @@ This is the engineering story. For each phase: what was bothering me at the time
 
 **How long.** v1.0.0 shipped on 7 June, two weeks after the first commit: a terminal UI with live ship status and the haul loop. Then eleven releases in four days, and Windows support on 8 June. On 10 June it got the name it has now: EDControlRoom, not “autopilot”.
 
-[![Hauling in VR with the terminal Control Room open in the cockpit, click to watch the live stream on YouTube](/assets/images/edcontrolroom-seven-phases/haul-vr.jpg)](https://www.youtube.com/live/YKbz7xtc22Q?t=6014s)
+<figure>
+  <a href="https://www.youtube.com/live/YKbz7xtc22Q?t=6014s"><img src="/assets/images/edcontrolroom-seven-phases/haul-vr.jpg" alt="Hauling in VR with the terminal Control Room open in the cockpit, click to watch the live stream on YouTube" style="display: block; width: 100%; height: auto;" /></a>
+  <figcaption style="text-align: center;">The terminal Control Room from phase 2, open in the cockpit while I haul in VR. Tap the picture to watch it handle a station cycle on the live stream.</figcaption>
+</figure>
 
 ### Phase 3: laying the foundation, twice (15 June – 1 July, about 2 weeks)
 
@@ -146,7 +158,10 @@ That was the push to move away from a single app and split it into a server that
 
 **How long.** The haul web page was wired to the backend on 4 July. Multi-leg hauls followed the next day, then station travel assist, then neutron-star routes from Spansh in v1.22.0 on 14 July. From here on, the web slowly took over from the terminal.
 
-![The two-way haul page: the haul loop, its steps and the session stats in the browser](/assets/images/edcontrolroom-seven-phases/two-way-haul.jpg)
+<figure>
+  <img src="/assets/images/edcontrolroom-seven-phases/two-way-haul.jpg" alt="The two-way haul page: the haul loop, its steps and the session stats in the browser" style="display: block; width: 100%; height: auto;" />
+  <figcaption style="text-align: center;">The two-way haul page, the payoff of phase 4: the haul loop’s steps and the session stats, in the browser.</figcaption>
+</figure>
 
 Then I went on holiday and got busy with other things. Almost four months passed with no code at all, just a round of README work in September.
 
@@ -158,7 +173,10 @@ Then I went on holiday and got busy with other things. Almost four months passed
 
 **How long.** Linux and Steam Deck input landed on 8 November, a web button board on 9 November, and trade routes from the live EDDN market feed on 10 November.
 
-![The Controls page: one-tap flight and nav routines, plus the voice settings](/assets/images/edcontrolroom-seven-phases/controls.jpg)
+<figure>
+  <img src="/assets/images/edcontrolroom-seven-phases/controls.jpg" alt="The Controls page: one-tap flight and nav routines, plus the voice settings" style="display: block; width: 100%; height: auto;" />
+  <figcaption style="text-align: center;">The Controls page, home of the button board from 9 November: one tap to dock, undock or jump, plus the voice settings.</figcaption>
+</figure>
 
 Then the Hub: three roles (hub, peer and standalone), with the hub owning the data and peers sending everything they learn up to it. All eight steps of the plan were built and tested with a Mac hub and a Windows peer on one day, 11 November: 114 commits and six releases. 🤯
 
