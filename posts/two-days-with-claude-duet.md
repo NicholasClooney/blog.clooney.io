@@ -1,5 +1,5 @@
 ---
-title: "Two Days with Claude Duet: My Own Idea, Polished"
+title: "Trying Out Claude Duet, Surprisingly Familiar Feeling"
 date: 2026-12-24
 time: "12:00"
 draft: true
