@@ -1,8 +1,7 @@
 ---
 title: "Trying Out Claude Duet, Surprisingly Familiar Feeling"
 date: 2026-12-24
-time: "12:00"
-draft: true
+time: "23:15"
 tags:
   - ai
   - agents
