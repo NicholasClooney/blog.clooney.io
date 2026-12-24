@@ -10,7 +10,7 @@ tags:
   - python
   - product-engineering
 excerpt: |
-  All I wanted was fewer menus. Seven months, 1,143 commits and 52 releases later, I had a small data platform. The agents wrote the code and I rarely read it. What I kept for myself was the shape, and that’s the part that held up: a friend is now building their own features on top of it.
+  All I wanted was fewer menus. Seven months later I had a small data platform, 1,500+ tests, 1,100+ commits and 52 releases. The agents wrote the code and I rarely read it. What I kept for myself was the shape of the big picture and the guiding principles, and that's the part that held up over time. Now, a friend is building their own features on top of this strong foundation.
 ---
 
 All I wanted was fewer menus. Seven months later I had a small data platform, 1,500+ tests, 1,100+ commits and 52 releases. The agents wrote the code and I *rarely* read it. What I kept for myself was the shape of the big picture and the guiding principles, and that's the part that held up over time. Now, a friend is building their own features on top of this strong foundation.
@@ -121,7 +121,7 @@ If you’re reading this as someone who might want to work with me: I choose how
 
 This is the engineering story. For each phase: what was bothering me at the time, what was already in place, and how long it took.
 
-### Phase 1: a Mac-first base (25 May – 5 June, 12 days)
+### Phase 1: a Mac-first base (25 May – 5 June, 3 days of work)
 
 **The pain.** I really enjoy flying and hauling. What I don’t enjoy is the busy loop around the stations: navigating through lots of menus, with lots of keyboard smashing, at every single stop. That’s why I wanted this at the very beginning. I play Elite Dangerous on my Mac, through CrossOver, so I wanted a system that worked there. There was an older autopilot for Windows out there, and we read its code. It did shape some of our thinking, and the project still credits that original autopilot work by SKai2. But most of EDControlRoom was written fresh, for the Mac, rather than ported.
 
