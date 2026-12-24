@@ -50,6 +50,18 @@ The idea is the same: one agent I talk to, which just dispatches the work to oth
 
 But getting it to the same level of polish would take a lot of work. The dispatching I can do. Looking at a mockup and saying “no, lighter” without ever leaving the conversation is the hard part, and it’s the part that has made these two days wonderful.
 
+## One agent to rule them all?
+
+There’s one part I’m not sure I’d copy: a single main agent for everything.
+
+In tmux-agents, each project has its own main agent, and that’s deliberate. I’m careful about context. I clear a session or compact the conversation on purpose, and I set the context window to about 250K, even though the model is capable of 1 million.
+
+Part of that is research-based. An NVIDIA paper, “You don’t need long context”, found that keeping the context short through frequent compaction costs frontier models little to no accuracy, and sometimes even improves it. The other part is simply economical. Long-running sessions run up your bill faster than shorter ones.
+
+Now imagine one universal main agent talking to five or seven projects, each with three or four things working together. That one agent to rule them all would have to pass a lot of information back and forth, and that’s quite a wasteful way for your tokens to go.
+
+So I still prefer what I’m doing now. It feels smarter, and it’s more economical. But I’m not sure whether there’s a better way.
+
 ## The one thing I missed: flexibility
 
 There’s one downside, and it’s the other side of the polish.
