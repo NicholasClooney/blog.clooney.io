@@ -9,10 +9,10 @@ tags:
   - python
   - product-engineering
 excerpt: |
-  All I wanted was fewer menus. Seven months later I had a small data platform, 1,500+ tests, 1,100+ commits and 52 releases. The agents wrote the code and I rarely read it. What I kept for myself was the shape of the big picture and the guiding principles, and that's the part that held up over time. Now, a friend is building their own features on top of this strong foundation.
+  All I wanted was fewer menus. Less than three months of building later I had a small data platform, 1,500+ tests, 1,100+ commits and 52 releases. The agents wrote the code and I rarely read it. What I kept for myself was the shape of the big picture and the guiding principles, and that's the part that held up over time. Now, a friend is building their own features on top of this strong foundation.
 ---
 
-All I wanted was fewer menus. Seven months later I had a small data platform, 1,500+ tests, 1,100+ commits and 52 releases. The agents wrote the code and I *rarely* read it. What I kept for myself was the shape of the big picture and the guiding principles, and that's the part that held up over time. Now, a friend is building their own features on top of this strong foundation.
+All I wanted was fewer menus. Less than three months of building later I had a small data platform, 1,500+ tests, 1,100+ commits and 52 releases. The agents wrote the code and I *rarely* read it. What I kept for myself was the shape of the big picture and the guiding principles, and that's the part that held up over time. Now, a friend is building their own features on top of this strong foundation.
 
 Here’s how it escalated, starting with **the why**.
 
@@ -60,7 +60,7 @@ Under the hood it’s about 42,000 lines of Python, 12,000 lines of plain JavaSc
 
 ## 2. The seven phases at a glance
 
-Seven phases in seven months, and each one used what the one before it built. The short version: I built the plumbing in June, then everything from July onwards was a new thing standing on old plumbing.
+Seven phases across two months and a bit more, and each one used what the one before it built. The short version: I built the plumbing in June, then everything from July onwards was a new thing standing on old plumbing.
 
 | # | Phase | When | What it added | Built on |
 | --- | --- | --- | --- | --- |
@@ -153,7 +153,7 @@ That was the push to move away from a single app and split it into a server that
 
 **How long.** Two rounds. We wrote the client-server protocol down as a document first, on 15 June, and v1.12.0 shipped the split on 19 June: a server next to the game, clients talking to it over REST and WebSocket. The first browser client appeared the same day. Then, on 30 June, we planned and built the second round in one day (52 commits): a view model for every panel, and one stream of data from the server that every client draws from. That was v1.17.0 on 1 July.
 
-### Phase 4: the web (4 – 14 July, 10 days)
+### Phase 4: the web (4 – 14 July, 11 days)
 
 **The pain.** None, really. This was the payoff.
 
