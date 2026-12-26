@@ -271,3 +271,11 @@ I also saw 50–60 W in iStat's adapter-power field. After I disconnected the ch
 Under similar desk-use conditions, the SHARGE felt much better built for charging and power delivery. Pass-through felt dependable, and its temperatures were satisfactory: 19°C at the first reading, peaking at 31°C among the readings I took.
 
 **I'm keeping the SHARGE and will return the EcoFlow.** I still like the EcoFlow's BLE access, data monitoring and healthy charge limits. Those are features I wish the SHARGE had. But the charging experience matters more to me, and this is the one I want to keep using.
+
+## 26 December 2026: it stops short of 100% on its own
+
+After using it for a while longer, I've now seen something twice. With the charger plugged in and the bank charging my laptop at the same time, it didn't charge itself to 100%. It stopped at around 80% or 90%, and the screen said pass-through. That's different from when I first wrote this, when it topped itself up to 100%. It wasn't overheating either: about 35 to 36°C.
+
+So even though there's no setting for it, there seems to be some smartness built in. I checked whether SHARGE documents this. The FAQ on its [product page](https://sharge.com/products/hypertower-170w-power-bank) only says when pass-through is allowed: the battery has to be above 50% and the input at least 65W. It says nothing about stopping at 80% or 90%. Its [user manual page](https://sharge.com/pages/user-manual) has no manual for this model, and I couldn't find a review that reports the same thing. So this is what I've seen on my desk, not a documented feature.
+
+It's a bit weird that it doesn't tell you. But a bank that routes my desk power, stays cool and doesn't sit at 100% all day is the battery I was looking for. I'm really happy with this purchase. 😊

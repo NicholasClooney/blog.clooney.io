@@ -136,3 +136,9 @@ I bought the EcoFlow for more control. I still wish the SHARGE had a charge-prot
 I wanted to set an 80% limit and leave it on my desk. But the EcoFlow sometimes charged past that limit, or stopped taking power from the charger while still powering my laptop. That inconsistency cost me confidence in it.
 
 EcoFlow has more features, but I need reliable power first. SHARGE does that better, so I’m keeping it and returning the EcoFlow.
+
+## 26 December 2026: the SHARGE stops short of 100% after all
+
+The limit I bought the EcoFlow for may have been in the SHARGE all along. Twice now, while it was being charged and charging my laptop at the same time, it stopped at around 80% or 90% and the screen said pass-through. It stayed at about 35 to 36°C. There's no setting for it, and SHARGE's documentation doesn't mention it, so this is only what I've seen. The [details are in the SHARGE post](/posts/a-power-bank-as-a-desk-power-router/#26-december-2026%3A-it-stops-short-of-100%25-on-its-own).
+
+I'm really happy I kept it. 😊
