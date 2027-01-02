@@ -12,16 +12,16 @@ tags:
 excerpt: |
   EDControlRoom is the little helper I built so I could press fewer menu keys while trading in Elite Dangerous on my Mac.
 
-  After a break from the game, I started my own EDControlRoom again and opened its trade routes page. The market data was nowhere near up to date.
+  In November I found out that updating my machines in the wrong order could quietly lose data. Nothing crashed. Nothing complained. Some of what my gaming PC had learned just never made it into the Mac’s database.
 ---
 
 EDControlRoom is the little helper I built so I could press fewer menu keys while trading in Elite Dangerous on my Mac.
 
-After a break from the game, I started my own EDControlRoom again and opened its trade routes page. The market data was nowhere near up to date.
+In November I found out that updating my machines in the wrong order could quietly lose data. Nothing crashed. Nothing complained. Some of what my gaming PC had learned just never made it into the Mac’s database.
 
-The cause was a startup race. Two parts of the system both write market data, one of them got there first, and a check that was supposed to say “this database is nearly empty, go and fetch the big snapshot” looked at those few fresh rows and said “looks up to date to me”.
+The newer copy on the PC had started sending a kind of data the older copy on the Mac didn’t know yet. The Mac treated it as broken, dropped it, and told the PC “got it”. So the PC deleted its own copy.
 
-That is a textbook distributed-systems bug, which is a strange thing to find in a hobby project about space trucking. 🚀
+That is a textbook distributed-systems bug: two machines on different versions, and a message that was acknowledged but never kept. Which was a strange thing to find in a hobby project about space trucking. 🚀
 
 I never set out to build a distributed system. But step by step, that is what EDControlRoom turned into. This post is about how that happened, what the bugs look like once it grows into one, and what I chose not to build so it stays small enough to live with.
 
@@ -82,13 +82,15 @@ I didn’t look any of these up first. I asked my agents for the behaviour I wan
 
 ## The bugs are distributed-systems bugs too
 
-Every one of these bugs came from two machines, or two processes, disagreeing about time or ownership. That is what made me stop calling it a web app.
+Every one of these bugs came from two machines, or two processes, disagreeing about time, version or ownership. That is what made me stop calling it a web app.
 
-### The race: 91 markets
+### Version skew: the item nobody kept
 
-The one from the top of this post. At startup the hub does two things at once. It starts listening to the live feed, and it checks whether it needs the big snapshot. The check included “has anything been updated recently?” On an almost empty database, the live listener wrote a handful of fresh markets in the first seconds, the check saw fresh data, and it skipped the download. The hub then sat on 91 markets, feeling perfectly healthy.
+The one from the top of this post. Every peer keeps an outbox and removes an item only once the hub acknowledges it. That works as long as both sides agree on what the items are.
 
-The fix in v2.5.2 was to stop letting one writer’s activity stand in for the state of the whole database. The startup check now always compares against the snapshot’s own manifest: how many markets it lists and how fresh it is.
+The hub has one special case: data that can never be stored, such as a malformed entry. It logs it, drops it, and still acknowledges it, so the peer doesn’t resend it forever. Then a peer got an update first and started sending a new kind of item. The older hub didn’t recognise it and put it down that same path. The peer saw the acknowledgement and deleted its copy. Nothing crashed, and nothing was resent, because each side thought it had done the right thing.
+
+The fix was to tell two kinds of “no” apart. Broken data is still dropped for good. A kind the hub doesn’t know yet now gets a “not yet”: the item stays in the peer’s outbox and goes up again once the hub is updated.
 
 ### Partial failure: the deploy that met the updater
 
@@ -116,11 +118,11 @@ It’s the same idea I ended the last post on: keep the data in one place. Back 
 
 ## Naming it helped
 
-For months I thought of EDControlRoom as “a web app with a few helpers”. The trouble with that picture is that it makes the bugs above look like random bad luck. A race looks like a flaky startup.
+For months I thought of EDControlRoom as “a web app with a few helpers”. The trouble with that picture is that it makes the bugs above look like random bad luck. A lost item looks like a flaky network.
 
-Once I called it what it is, the same bugs became a known category with known answers. Order your startup steps. Decide who owns each piece of data. Assume two things will run at once. Assume the other side is on a different version.
+Once I called it what it is, the same bugs became a known category with known answers. Tell “never” apart from “not yet”. Decide who owns each piece of data. Assume two things will run at once. Assume the other side is on a different version.
 
-It matters even more because of how I build. My agents write almost all of the code, and an agent working on one page doesn’t naturally see the whole star. Left alone, it will happily add “just ask the peer” or “just check whether anything is recent”, and bring a race back in. So I’ve written the architecture down properly, in [one page the agents read first](https://github.com/TheClooneyCollection/EDControlRoom/blob/main/docs/architecture/nodes-and-data.md): which node owns which data, which way each kind of message flows, and the rules that follow.
+It matters even more because of how I build. My agents write almost all of the code, and an agent working on one page doesn’t naturally see the whole star. Left alone, it will happily add “just ask the peer” or “just reject what you don’t recognise”, and bring one of these bugs back in. So I’ve written the architecture down properly, in [one page the agents read first](https://github.com/TheClooneyCollection/EDControlRoom/blob/main/docs/architecture/nodes-and-data.md): which node owns which data, which way each kind of message flows, and the rules that follow.
 
 ## One last thing
 

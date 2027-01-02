@@ -13,4 +13,4 @@ tags:
   - edcontrolroom
 ---
 
-I published [I Never Set Out to Build a Distributed System](/posts/edcontrolroom-distributed-system/), a follow-up to the EDControlRoom seven phases post. A startup race left my trade routes page with stale market data, a textbook distributed-systems bug in a hobby project about space trucking. The post covers how EDControlRoom grew into a distributed system step by step, what its bugs look like now, and what I chose not to build so it stays small enough to live with.
+I published [I Never Set Out to Build a Distributed System](/posts/edcontrolroom-distributed-system/), a follow-up to the EDControlRoom seven phases post. Updating my machines in the wrong order quietly lost data: a newer peer sent a kind of item the older hub didn't know, and the hub dropped it but still acknowledged it. A textbook distributed-systems bug, in a hobby project about space trucking. The post covers how EDControlRoom grew into a distributed system step by step, what its bugs look like now, and what I chose not to build so it stays small enough to live with.
