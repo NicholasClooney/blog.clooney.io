@@ -8,6 +8,7 @@ tags:
   - open-source
   - python
   - product-engineering
+  - edcontrolroom
 excerpt: |
   All I wanted was fewer menus. Less than three months of building later I had a small data platform, 1,500+ tests, 1,100+ commits and 52 releases. The agents wrote the code and I rarely read it. What I kept for myself was the shape of the big picture and the guiding principles, and that's the part that held up over time. Now, a friend is building their own features on top of this strong foundation.
 ---

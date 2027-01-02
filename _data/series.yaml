@@ -28,6 +28,7 @@
     - /posts/the-blog-themes-i-would-never-have-built/
     - /posts/two-days-with-claude-duet/
     - /posts/edcontrolroom-seven-phases/
+    - /posts/edcontrolroom-distributed-system/
 
 - id: product-engineering
   title: Product Engineering
@@ -41,6 +42,7 @@
     - /posts/start-the-chain/
     - /posts/the-blog-themes-i-would-never-have-built/
     - /posts/edcontrolroom-seven-phases/
+    - /posts/edcontrolroom-distributed-system/
 
 - id: swift-series
   title: Swift & SwiftUI Series
@@ -97,6 +99,7 @@
     - /timeline/2026-11-11-thinking-edcontrolroom/
     - /posts/vision-pro-mvd-alvr-stutter-awdl-channel-hopping/
     - /posts/edcontrolroom-seven-phases/
+    - /posts/edcontrolroom-distributed-system/
 
 - id: hardware-and-desk-setup
   title: Hardware & Desk Setup
